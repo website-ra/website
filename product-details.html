@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تفاصيل العطر | دار أَرِيج للعطور</title>
+  <meta name="description" content="صفحة تفاصيل العطر من دار أَرِيج: هرم الروائح، الثبات والفوحان، الأحجام والأسعار شاملة الضريبة، المواصفات والمكونات ومراجعات العملاء الموثّقة داخل السعودية.">
+  <meta property="og:title" content="تفاصيل العطر | دار أَرِيج للعطور">
+  <meta property="og:description" content="اعرف تركيب العطر وهرم روائحه وأحجامه وأسعاره، واطّلع على مراجعات عملاء دار أَرِيج قبل الشراء.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="images/hero_perfume.jpg">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="responsive.css">
+</head>
+<body data-page="product-details">
+  <div id="site-header"></div>
+
+  <main>
+    <div class="bg-ink section-tight">
+      <div class="container">
+        <nav class="breadcrumbs" id="pd-crumbs" aria-label="مسار التنقل">
+          <a href="index.html"><i class="fas fa-house"></i> الرئيسية</a>
+          <i class="fas fa-angle-left"></i>
+          <a href="shop.html">المتجر</a>
+          <i class="fas fa-angle-left"></i>
+          <span class="current">تفاصيل العطر</span>
+        </nav>
+      </div>
+    </div>
+
+    <section class="section-sm">
+      <div class="container">
+        <div id="pd-error" class="hidden"></div>
+
+        <div id="pd-app" class="hidden">
+          <div class="product-detail-grid">
+            <div>
+              <div class="gallery-main" id="pd-gallery">
+                <span class="product-badge hidden" id="pd-badge"></span>
+                <img id="pd-hero-img" src="images/hero_perfume.jpg" alt="صورة العطر من دار أَرِيج">
+                <span class="gallery-zoom-hint"><i class="fas fa-magnifying-glass-plus"></i> مرّر المؤشر للتكبير</span>
+              </div>
+              <div class="gallery-thumbs" id="pd-thumbs" role="group" aria-label="صور العطر"></div>
+            </div>
+
+            <div class="detail-panel">
+              <div class="detail-cat-row">
+                <a href="shop.html" class="badge badge-soft" id="pd-cat">التصنيف</a>
+                <span class="product-cat" id="pd-family">العائلة العطرية</span>
+                <span class="badge badge-success" id="pd-stock"><span class="status-dot"></span> متوفر</span>
+              </div>
+
+              <h1 class="detail-name" id="pd-name">اسم العطر</h1>
+
+              <div class="detail-rating" id="pd-rating"></div>
+
+              <div class="price-block">
+                <div class="flex wrap gap-8">
+                  <span class="product-price" id="pd-price">0 ر.س</span>
+                  <span class="old-price hidden" id="pd-old-price"></span>
+                </div>
+                <span class="save-price hidden" id="pd-save"></span>
+                <p class="price-note">
+                  الأسعار شاملة <strong>ضريبة القيمة المضافة</strong> — بلا رسوم إضافية عند الدفع.
+                  <span id="pd-line-total"></span>
+                </p>
+              </div>
+
+              <div class="detail-notes" id="pd-notes"></div>
+
+              <div class="spec-list" id="pd-specs"></div>
+
+              <p class="form-label">الحجم المتاح</p>
+              <div class="size-options" id="pd-sizes" role="group" aria-label="اختيار حجم العبوة"></div>
+
+              <label class="form-label" for="pd-qty">الكمية</label>
+              <div class="buy-row">
+                <div class="qty-stepper">
+                  <button type="button" id="pd-minus" aria-label="إنقاص الكمية"><i class="fas fa-minus"></i></button>
+                  <input type="text" id="pd-qty" inputmode="numeric" autocomplete="off" value="1" aria-label="عدد القطع">
+                  <button type="button" id="pd-plus" aria-label="زيادة الكمية"><i class="fas fa-plus"></i></button>
+                </div>
+                <button type="button" class="btn btn-primary btn-add-cart" id="pd-add">
+                  <i class="fas fa-shopping-bag"></i> أضف إلى السلة
+                </button>
+                <button type="button" class="btn-fav-detail" id="pd-fav" data-fav="0" aria-label="أضف للمفضلة" title="إضافة إلى المفضلة">
+                  <i class="far fa-heart"></i>
+                </button>
+              </div>
+
+              <div class="trust-row">
+                <a href="faq.html#shipping" class="trust-item"><i class="fas fa-truck-fast"></i> شحن مجاني داخل السعودية للطلبات فوق 500 ر.س</a>
+                <a href="faq.html#products" class="trust-item"><i class="fas fa-certificate"></i> أصلي 100% بضمان الدار واستبدال فوري</a>
+                <a href="faq.html#returns" class="trust-item"><i class="fas fa-rotate-left"></i> إرجاع أو استبدال خلال 14 يوماً</a>
+                <a href="faq.html#payment" class="trust-item"><i class="fas fa-lock"></i> دفع آمن عبر مدى والبطاقات وتابي</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="tabs reveal" id="pd-tabs">
+            <div class="tabs-nav" role="tablist" aria-label="معلومات العطر">
+              <button type="button" class="active" data-tab="tab-desc" role="tab" aria-selected="true" aria-controls="tab-desc">
+                <i class="fas fa-feather-pointed"></i> الوصف
+              </button>
+              <button type="button" data-tab="tab-pyramid" role="tab" aria-selected="false" aria-controls="tab-pyramid">
+                <i class="fas fa-mountains"></i> هرم الروائح
+              </button>
+              <button type="button" data-tab="tab-specs" role="tab" aria-selected="false" aria-controls="tab-specs">
+                <i class="fas fa-list-check"></i> المواصفات والمكونات
+              </button>
+              <button type="button" data-tab="tab-reviews" role="tab" aria-selected="false" aria-controls="tab-reviews">
+                <i class="fas fa-star"></i> المراجعات <span id="pd-tab-reviews"></span>
+              </button>
+            </div>
+
+            <div class="tabs-body">
+              <div class="tab-panel active" id="tab-desc" role="tabpanel"></div>
+              <div class="tab-panel" id="tab-pyramid" role="tabpanel"></div>
+              <div class="tab-panel" id="tab-specs" role="tabpanel"></div>
+              <div class="tab-panel" id="tab-reviews" role="tabpanel">
+                <div class="reviews-list" id="pd-reviews"></div>
+
+                <form id="pd-review-form" class="mt-4" novalidate>
+                  <h4>أضف مراجعتك</h4>
+                  <p class="fs-sm text-muted">مراجعتك تساعد بقية عشّاق العطور على الاختيار، وتُنشر باسمك الأول واسم عائلتك كما في حسابك.</p>
+
+                  <div class="form-row mt-2">
+                    <div class="form-group">
+                      <label class="form-label" for="rv-name">الاسم <span class="req">*</span></label>
+                      <div class="input-icon">
+                        <i class="fas fa-user"></i>
+                        <input class="form-control" id="rv-name" name="rv-name" data-validate="required name" placeholder="مثال: نورة العتيبي" maxlength="60">
+                      </div>
+                      <p class="field-error"><i class="fas fa-circle-exclamation"></i> هذا الحقل مطلوب</p>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="rv-rating">تقييمك للعطر</label>
+                      <select class="form-control" id="rv-rating" name="rv-rating">
+                        <option value="5">5 — تجربة استثنائية</option>
+                        <option value="4" selected>4 — جيد جداً</option>
+                        <option value="3">3 — جيد</option>
+                        <option value="2">2 — دون المتوقع</option>
+                        <option value="1">1 — لم يعجبني</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="rv-text">نص المراجعة <span class="req">*</span></label>
+                    <textarea class="form-control" id="rv-text" name="rv-text" rows="4" maxlength="200"
+                              data-validate="required min8 max200" placeholder="متى استخدمته؟ كم ساعة دام؟ ما أكثر ما أعجبك أو أزعجك؟"></textarea>
+                    <p class="field-error"><i class="fas fa-circle-exclamation"></i> هذا الحقل مطلوب</p>
+                    <p class="field-hint">من 8 إلى 200 حرف، بلا أرقام جوال أو عناوين بريد.</p>
+                  </div>
+
+                  <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane"></i> نشر المراجعة</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-sm bg-cream related-section hidden" id="pd-related-wrap">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag"><i class="fas fa-wand-magic-sparkles"></i> اختيارات الدار</span>
+          <h2 class="section-title">منتجات مقترحة</h2>
+          <p class="section-desc">توليفات قريبة من هذا العطر في العائلة والتركيز، جربها معاَ لتبني بصمتك العطرية الخاصة.</p>
+        </div>
+        <div class="products-grid cols-4" id="pd-related"></div>
+      </div>
+    </section>
+
+    <section class="section-sm hidden" id="pd-recent-wrap">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag"><i class="fas fa-clock-rotate-left"></i> سجل التصفح</span>
+          <h2 class="section-title">شاهدت مؤخراً</h2>
+          <p class="section-desc">آخر العطور التي فتحتها على جهازك، محفوظة محلياً ولا تُرسل إلى أي خادم.</p>
+        </div>
+        <div class="products-grid cols-4" id="pd-recent"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-slot"></div>
+
+  <script src="products.js"></script>
+  <script src="main.js"></script>
+  <script src="product-details.js"></script>
+</body>
+</html>

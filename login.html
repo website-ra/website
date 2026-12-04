@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تسجيل الدخول | دار أَرِيج للعطور</title>
+  <meta name="description" content="سجّل دخولك إلى حسابك في دار أَرِيج للعطور الفاخرة لتتبّع طلباتك، وتحفظ عطورك في المفضلة، وتصل إلى عروض الأعضاء والفواتير الإلكترونية.">
+  <meta property="og:title" content="تسجيل الدخول — دار أَرِيج للعطور">
+  <meta property="og:description" content="بوابة أعضائنا: تتبّع الطلب، حفظ المفضلة، عروض الأعضاء، والفاتورة الإلكترونية في مكان واحد.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="images/hero_perfume.jpg">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="responsive.css">
+</head>
+<body data-page="login">
+  <div id="site-header"></div>
+
+  <main>
+    <div class="auth-wrap">
+      <aside class="auth-visual">
+        <img src="images/hero_bottle.jpg" alt="زجاجة عطر فاخرة من دار أَرِيج على خلفية معتّمة">
+        <div class="auth-visual-body">
+          <h2>عطرُك يبدأ من <span>حسابك</span></h2>
+          <p>
+            في دار أَرِيج لا نبيع العطر مرة واحدة؛ نحن نحفظ ذوقك. سجّل دخولك لتجد عطورك التي
+            أحببتها، وطلباتك بمراحلها، وفواتيرك بصيغة قابلة للطباعة — كل ذلك محفوظ في متصفحك
+            ولا يحتاج أي تسجيل خارجي.
+          </p>
+          <ul class="auth-perks">
+            <li><i class="fas fa-truck-fast"></i> تتبّع الطلبات لحظة بلحظة بخمسة مراحل واضحة</li>
+            <li><i class="fas fa-crown"></i> عروض حصرية لأعضاء الدار وطلبات مسبقة على الإصدارات المحدودة</li>
+            <li><i class="fas fa-heart"></i> حفظ المفضلة لتعود إليها من أي صفحة في المتجر</li>
+            <li><i class="fas fa-file-invoice"></i> فاتورة إلكترونية بكل طلب، جاهزة للطباعة والتحميل</li>
+            <li><i class="fas fa-ticket"></i> خصم ترحيبي 50 ر.س للطلب الأول بكود <strong dir="ltr">WELCOME50</strong></li>
+          </ul>
+        </div>
+      </aside>
+
+      <section class="auth-form-side">
+        <div class="auth-card">
+          <div class="auth-card-head">
+            <h1 class="auth-title">أهلاً بعودتك</h1>
+            <p class="auth-sub">ادخل ببريدك وكلمة مرورك للوصول إلى حسابك وطلباتك.</p>
+          </div>
+
+          <div class="demo-hint">
+            <i class="fas fa-circle-info"></i>
+            <div class="stack-16">
+              <div>
+                <strong>حساب تجريبي جاهز للتجربة</strong>
+                <p>البريد: <span dir="ltr">demo@areej.sa</span> — كلمة المرور: <span dir="ltr">Areej2026</span> — الجوال: <span dir="ltr">0500000000</span></p>
+              </div>
+              <button type="button" class="btn btn-outline-ink btn-sm" id="fill-demo">
+                <i class="fas fa-wand-magic-sparkles"></i> تعبئة تلقائية للبيانات
+              </button>
+            </div>
+          </div>
+
+          <form id="login-form" novalidate aria-label="نموذج تسجيل الدخول">
+            <div class="form-group">
+              <label class="form-label" for="login-email">البريد الإلكتروني <span class="req">*</span></label>
+              <div class="input-icon">
+                <i class="fas fa-envelope"></i>
+                <input class="form-control" type="email" id="login-email" name="email"
+                       autocomplete="email" placeholder="name@example.com" dir="ltr"
+                       data-validate="required email" aria-required="true">
+              </div>
+              <p class="field-error"><i class="fas fa-circle-exclamation"></i> هذا الحقل مطلوب</p>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="login-password">كلمة المرور <span class="req">*</span></label>
+              <div class="input-icon">
+                <i class="fas fa-lock"></i>
+                <input class="form-control" type="password" id="login-password" name="password"
+                       autocomplete="current-password" placeholder="••••••••" dir="ltr"
+                       data-validate="required" aria-required="true">
+                <button type="button" class="toggle-pass" data-target="#login-password"
+                        aria-label="إظهار كلمة المرور" aria-pressed="false" title="إظهار كلمة المرور">
+                  <i class="fas fa-eye"></i>
+                </button>
+              </div>
+              <p class="field-error"><i class="fas fa-circle-exclamation"></i> هذا الحقل مطلوب</p>
+            </div>
+
+            <div class="flex-between wrap gap-12 mt-2 mb-2">
+              <label class="check-row">
+                <input type="checkbox" id="remember" name="remember">
+                <span>تذكّرني في هذا المتصفح</span>
+              </label>
+              <button type="button" class="btn-link" id="forgot-pass">
+                نسيت كلمة المرور؟ <i class="fas fa-arrow-left"></i>
+              </button>
+            </div>
+
+            <div class="demo-hint hidden" id="forgot-hint">
+              <i class="fas fa-envelope-circle-check"></i>
+              <div class="stack-16">
+                <p>
+                  هذه نسخة تجريبية بلا خادم بريدي: سنرسل رابط الاستعادة إلى
+                  <strong data-forgot-mail dir="ltr">بريدك المسجّل</strong>
+                  خلال دقائق، ويظل الرابط صالحاً لمدة ساعة واحدة.
+                </p>
+                <p>
+                  في المتجر الحقيقي تصل رسالة من <span dir="ltr">care@areej.sa</span>.
+                  ولمعالجة فورية اتصل على <a href="tel:920001234" dir="ltr">920001234</a>
+                  أو راجع <a href="faq.html">الأسئلة الشائعة</a>.
+                </p>
+              </div>
+            </div>
+
+            <p class="field-error" id="login-error" role="alert"></p>
+
+            <button type="submit" class="btn btn-primary btn-lg btn-block">
+              <i class="fas fa-right-to-bracket"></i> دخول إلى حسابي
+            </button>
+
+            <div class="auth-divider">أو</div>
+
+            <p class="secure-note">
+              <i class="fas fa-shield-halved"></i>
+              بياناتك محفوظة في متصفحك فقط، ولا تغادر جهازك في هذه النسخة التجريبية.
+            </p>
+          </form>
+
+          <p class="auth-alt">
+            عضويتك لم تُنشأ بعد؟ <a href="register.html">إنشاء حساب جديد</a>
+          </p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="site-footer-slot"></div>
+
+  <script src="products.js"></script>
+  <script src="main.js"></script>
+  <script src="auth.js"></script>
+</body>
+</html>

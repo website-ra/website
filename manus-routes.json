@@ -1,0 +1,24 @@
+{
+  "routes": [
+    { "path": "/", "title": "دار أَرِيج — الرئيسية" },
+    { "path": "/index.html", "title": "الرئيسية" },
+    { "path": "/shop.html", "title": "المتجر" },
+    { "path": "/shop.html?category=رجالي", "title": "المتجر — عطور رجالية" },
+    { "path": "/shop.html?category=نسائي", "title": "المتجر — عطور نسائية" },
+    { "path": "/shop.html?category=للجنسين", "title": "المتجر — عطور للجنسين" },
+    { "path": "/shop.html?category=فاخر", "title": "المتجر — المجموعة الفاخرة" },
+    { "path": "/product-details.html", "title": "تفاصيل العطر" },
+    { "path": "/product-details.html?id=1", "title": "سُلطان العود" },
+    { "path": "/wishlist.html", "title": "المفضلة" },
+    { "path": "/cart.html", "title": "سلة التسوق" },
+    { "path": "/checkout.html", "title": "إتمام الطلب" },
+    { "path": "/invoice.html", "title": "الفاتورة الضريبية" },
+    { "path": "/track-order.html", "title": "تتبع الطلب" },
+    { "path": "/about.html", "title": "من نحن" },
+    { "path": "/contact.html", "title": "تواصل معنا" },
+    { "path": "/faq.html", "title": "الأسئلة الشائعة" },
+    { "path": "/login.html", "title": "تسجيل الدخول" },
+    { "path": "/register.html", "title": "حساب جديد" },
+    { "path": "/account.html", "title": "حسابي" }
+  ]
+}

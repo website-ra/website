@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>حسابي وطلباتي | دار أَرِيج للعطور</title>
+  <meta name="description" content="لوحة حسابك في دار أَرِيج: ملخص الطلبات والإنفاق، سجل كامل لكل طلب مع الفاتورة والتتبع، عناوين توصيل محفوظة، قائمة المفضلة، وتعديل البيانات وكلمة المرور.">
+  <meta property="og:title" content="حسابي وطلباتي — دار أَرِيج للعطور">
+  <meta property="og:description" content="أدر طلباتك وعناوينك ومفضلتك وفواتيرك من لوحة واحدة بأسلوب الدار الفاخر.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="images/hero_perfume.jpg">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="responsive.css">
+  <style>
+    @media (max-width: 1100px) { .account-layout { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body data-page="account">
+  <div id="site-header"></div>
+
+  <main id="account-main">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="مسار الصفحة">
+          <a href="index.html">الرئيسية</a>
+          <i class="fas fa-angle-left"></i>
+          <span class="current">حسابي</span>
+        </nav>
+        <h1 class="page-hero-title" id="account-greeting">أهلاً <span>بك</span></h1>
+        <p class="page-hero-desc">
+          من لوحة حسابك تُدير طلباتك وتتبّعها لحظة بلحظة، وتحفظ عناوين التوصيل، وتراجع قائمة
+          مفضلتك، وتُصدر فواتيرك الإلكترونية — كل ذلك محفوظ داخل هذا المتصفح بلا خادم ولا حساب خارجي.
+        </p>
+        <div class="page-hero-stats">
+          <div><i class="fas fa-phone-volume"></i> خدمة العملاء 920001234</div>
+          <div><i class="fas fa-truck-fast"></i> شحن مجاني فوق 500 ر.س</div>
+          <div><i class="fas fa-rotate-left"></i> إرجاع خلال 14 يوماً</div>
+          <div><i class="fas fa-clock"></i> السبت - الخميس: 9 صباحاً - 10 مساءً</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-sm">
+      <div class="container" id="account-content">
+        <div class="account-layout" id="account-layout">
+          <aside class="account-nav" id="account-nav" role="tablist" aria-label="أقسام الحساب"></aside>
+
+          <div class="account-body" id="account-body">
+            <section class="tab-panel" id="panel-overview" role="tabpanel" aria-labelledby="overview">
+              <div class="mini-stats" id="mini-stats"></div>
+
+              <div class="panel-card">
+                <div class="panel-head">
+                  <h3><i class="fas fa-clock-rotate-left"></i> أحدث الطلبات</h3>
+                  <button type="button" class="btn-link hidden" id="see-all-orders" data-jump="orders">
+                    عرض كل الطلبات <i class="fas fa-arrow-left"></i>
+                  </button>
+                </div>
+                <div id="latest-orders"></div>
+              </div>
+
+              <div class="panel-card hidden" id="recent-card">
+                <div class="panel-head">
+                  <h3><i class="fas fa-eye"></i> واصلت استكشافها</h3>
+                  <a href="shop.html" class="btn btn-outline-ink btn-sm">كل العطور</a>
+                </div>
+                <div id="recent-list"></div>
+              </div>
+            </section>
+
+            <section class="tab-panel" id="panel-profile" role="tabpanel" aria-labelledby="profile">
+              <div class="panel-card">
+                <div class="panel-head">
+                  <h3><i class="fas fa-user-pen"></i> بياناتي الشخصية</h3>
+                  <span class="badge badge-soft">تُستعمل في الطلب القادم</span>
+                </div>
+
+                <form id="profile-form" novalidate aria-label="نموذج تعديل البيانات">
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label class="form-label" for="p-name">الاسم الكامل <span class="req">*</span></label>
+                      <div class="input-icon">
+                        <i class="fas fa-user"></i>
+                        <input class="form-control" type="text" id="p-name" name="fullName"
+                               autocomplete="name" placeholder="مثال: نورة بنت عبدالله العتيبي"
+                               data-validate="required name" aria-required="true">
+                      </div>
+                      <p class="field-error"><i class="fas fa-circle-exclamation"></i> هذا الحقل مطلوب</p>
+                    </div>
+
+                    <div class="form-group">
+                      <label class="form-label" for="p-phone">رقم الجوال <span class="req">*</span></label>
+                      <div class="input-icon">
+                        <i class="fas fa-mobile-screen"></i>
+                        <input class="form-control" type="tel" id="p-phone" name="phone"
+                               autocomplete="tel-national" placeholder="05XXXXXXXX" inputmode="numeric"
+                               maxlength="10" dir="ltr" data-validate="required phone" aria-required="true">
+                      </div>
+                      <p class="field-error"><i class="fas fa-circle-exclamation"></i> هذا الحقل مطلوب</p>
+                    </div>
+                  </div>
+
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label class="form-label" for="p-city">المدينة <span class="req">*</span></label>
+                      <div class="input-icon">
+                        <i class="fas fa-city"></i>
+                        <input class="form-control" type="text" id="p-city" name="city"
+                               placeholder="مثال: الرياض أو جدة أو الطائف"
+                               data-validate="required city" aria-required="true">
+                      </div>
+                      <p class="field-hint">نقدّرها بها عند حساب مدة التوصيل.</p>
+                      <p class="field-error"><i class="fas fa-circle-exclamation"></i> هذا الحقل مطلوب</p>
+                    </div>
+
+                    <div class="form-group">
+                      <label class="form-label" for="p-email">البريد الإلكتروني</label>
+                      <div class="input-icon">
+                        <i class="fas fa-envelope"></i>
+                        <input class="form-control" type="email" id="p-email" readonly dir="ltr"
+                               aria-readonly="true" tabindex="-1">
+                      </div>
+                      <p class="field-hint">معرّف الحساب، ولا يتغيّر في هذه النسخة.</p>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="p-address">العنوان التفصيلي <span class="req">*</span></label>
+                    <textarea class="form-control" id="p-address" name="address" rows="3"
+                              placeholder="الحي، الشارع، رقم المبنى، علامة مميزة"
+                              data-validate="required max200" aria-required="true"></textarea>
+                    <p class="field-hint" id="p-joined">عضو في دار أَرِيج</p>
+                    <p class="field-error"><i class="fas fa-circle-exclamation"></i> هذا الحقل مطلوب</p>
+                  </div>
+
+                  <div class="flex wrap gap-12">
+                    <button type="submit" class="btn btn-primary">
+                      <i class="fas fa-floppy-disk"></i> حفظ التغييرات
+                    </button>
+                    <a href="wishlist.html" class="btn btn-outline-ink">
+                      <i class="fas fa-heart"></i> قائمة المفضلة الكاملة
+                    </a>
+                  </div>
+                </form>
+              </div>
+            </section>
+
+            <section class="tab-panel" id="panel-orders" role="tabpanel" aria-labelledby="orders">
+              <div class="panel-card">
+                <div class="panel-head">
+                  <h3><i class="fas fa-boxes-stacked"></i> سجل الطلبات</h3>
+                  <span class="badge badge-soft" id="orders-count">0 طلب</span>
+                </div>
+                <div id="orders-list"></div>
+              </div>
+            </section>
+
+            <section class="tab-panel" id="panel-addresses" role="tabpanel" aria-labelledby="addresses">
+              <div class="panel-card">
+                <div class="panel-head">
+                  <h3><i class="fas fa-location-dot"></i> العناوين المحفوظة</h3>
+                  <span class="badge badge-soft" id="addresses-count">0 عنوان</span>
+                </div>
+                <div id="address-list" class="stack-16"></div>
+              </div>
+
+              <div class="panel-card">
+                <div class="panel-head">
+                  <h3><i class="fas fa-plus"></i> إضافة عنوان توصيل جديد</h3>
+                  <span class="text-muted">13 منطقة داخل المملكة</span>
+                </div>
+
+                <form id="address-form" novalidate aria-label="نموذج إضافة عنوان">
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label class="form-label" for="a-region">المنطقة <span class="req">*</span></label>
+                      <div class="input-icon">
+                        <i class="fas fa-map"></i>
+                        <select class="form-control" id="a-region" name="region"
+                                data-validate="required" aria-required="true">
+                          <option value="">اختر المنطقة</option>
+                        </select>
+                      </div>
+                      <p class="field-error"><i class="fas fa-circle-exclamation"></i> هذا الحقل مطلوب</p>
+                    </div>
+
+                    <div class="form-group">
+                      <label class="form-label" for="a-city">المدينة <span class="req">*</span></label>
+                      <div class="input-icon">
+                        <i class="fas fa-city"></i>
+                        <input class="form-control" type="text" id="a-city" name="city"
+                               placeholder="مثال: الدمام أو الخبر أو أبها"
+                               data-validate="required city" aria-required="true">
+                      </div>
+                      <p class="field-error"><i class="fas fa-circle-exclamation"></i> هذا الحقل مطلوب</p>
+                    </div>
+                  </div>
+
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label class="form-label" for="a-district">الحي <span class="req">*</span></label>
+                      <div class="input-icon">
+                        <i class="fas fa-map-pin"></i>
+                        <input class="form-control" type="text" id="a-district" name="district"
+                               placeholder="مثال: حي الملقا" data-validate="required" aria-required="true">
+                      </div>
+                      <p class="field-error"><i class="fas fa-circle-exclamation"></i> هذا الحقل مطلوب</p>
+                    </div>
+
+                    <div class="form-group">
+                      <label class="form-label" for="a-postal">الرمز البريدي <span class="opt">(اختياري)</span></label>
+                      <div class="input-icon">
+                        <i class="fas fa-hashtag"></i>
+                        <input class="form-control" type="text" id="a-postal" name="postal"
+                               placeholder="13564" inputmode="numeric" maxlength="5" dir="ltr"
+                               data-validate="postal">
+                      </div>
+                      <p class="field-hint">خمسة أرقام، ويعين شركة الشحن في الوصول للبوابة.</p>
+                      <p class="field-error"><i class="fas fa-circle-exclamation"></i> هذا الحقل مطلوب</p>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="a-street">العنوان التفصيلي <span class="req">*</span></label>
+                    <div class="input-icon">
+                      <i class="fas fa-road"></i>
+                      <input class="form-control" type="text" id="a-street" name="street"
+                             placeholder="اسم الشارع، رقم المبنى، رقم الشقة، علامة مميزة"
+                             data-validate="required max200" aria-required="true">
+                    </div>
+                    <p class="field-error"><i class="fas fa-circle-exclamation"></i> هذا الحقل مطلوب</p>
+                  </div>
+
+                  <div class="form-group">
+                    <span class="form-label">نوع العنوان</span>
+                    <div class="option-grid two">
+                      <label class="radio-card">
+                        <input type="radio" name="label" value="home" checked>
+                        <span class="radio-card-icon"><i class="fas fa-house"></i></span>
+                        <span class="radio-card-body">
+                          <span class="radio-card-title">منزل</span>
+                          <span class="radio-card-desc">توصيل مسائي بعد الرابعة عصراً</span>
+                        </span>
+                      </label>
+                      <label class="radio-card">
+                        <input type="radio" name="label" value="work">
+                        <span class="radio-card-icon"><i class="fas fa-briefcase"></i></span>
+                        <span class="radio-card-body">
+                          <span class="radio-card-title">عمل</span>
+                          <span class="radio-card-desc">توصيل نهاري على الاستقبال</span>
+                        </span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="check-row">
+                      <input type="checkbox" id="a-default" name="isDefault">
+                      <span>اجعل هذا العنوان افتراضياً لطلباتي القادمة</span>
+                    </label>
+                  </div>
+
+                  <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-location-dot"></i> حفظ العنوان
+                  </button>
+                </form>
+              </div>
+            </section>
+
+            <section class="tab-panel" id="panel-wishlist" role="tabpanel" aria-labelledby="wishlist">
+              <div class="panel-card">
+                <div class="panel-head">
+                  <h3><i class="fas fa-heart"></i> عطوري المفضلة</h3>
+                  <span class="badge badge-soft" id="wishlist-count">0 عطر</span>
+                </div>
+                <div class="products-grid cols-3" id="wishlist-grid"></div>
+                <div id="wishlist-empty"></div>
+                <p class="field-hint mt-2">
+                  <i class="fas fa-circle-info text-gold"></i>
+                  إضافة العطر للسلة لا تُخرجه من المفضلة؛ وللإزالة اضغط «إزالة» أو أيقونة القلب في البطاقة.
+                </p>
+              </div>
+            </section>
+
+            <section class="tab-panel" id="panel-password" role="tabpanel" aria-labelledby="password">
+              <div class="panel-card">
+                <div class="panel-head">
+                  <h3><i class="fas fa-key"></i> تغيير كلمة المرور</h3>
+                  <span class="badge badge-soft">محفوظة في متصفحك</span>
+                </div>
+
+                <form id="password-form" novalidate aria-label="نموذج تغيير كلمة المرور">
+                  <div class="form-group">
+                    <label class="form-label" for="cur-pass">كلمة المرور الحالية <span class="req">*</span></label>
+                    <div class="input-icon">
+                      <i class="fas fa-lock"></i>
+                      <input class="form-control" type="password" id="cur-pass" name="currentPassword"
+                             autocomplete="current-password" placeholder="••••••••" dir="ltr"
+                             data-validate="required" aria-required="true">
+                      <button type="button" class="toggle-pass" data-target="#cur-pass"
+                              aria-label="إظهار كلمة المرور الحالية" aria-pressed="false" title="إظهار كلمة المرور">
+                        <i class="fas fa-eye"></i>
+                      </button>
+                    </div>
+                    <p class="field-error"><i class="fas fa-circle-exclamation"></i> هذا الحقل مطلوب</p>
+                  </div>
+
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label class="form-label" for="new-pass">كلمة المرور الجديدة <span class="req">*</span></label>
+                      <div class="input-icon">
+                        <i class="fas fa-shield-halved"></i>
+                        <input class="form-control" type="password" id="new-pass" name="newPassword"
+                               autocomplete="new-password" placeholder="8 أحرف على الأقل مع رقم" dir="ltr"
+                               data-validate="required password" aria-required="true"
+                               aria-describedby="new-pass-label">
+                        <button type="button" class="toggle-pass" data-target="#new-pass"
+                                aria-label="إظهار كلمة المرور الجديدة" aria-pressed="false" title="إظهار كلمة المرور">
+                          <i class="fas fa-eye"></i>
+                        </button>
+                      </div>
+                      <div class="pass-strength" id="new-pass-strength" role="img" aria-label="مقياس قوة كلمة المرور">
+                        <span></span><span></span><span></span><span></span>
+                      </div>
+                      <p class="pass-strength-label" id="new-pass-label">قوة كلمة المرور الجديدة: ضعيفة</p>
+                      <p class="field-error"><i class="fas fa-circle-exclamation"></i> هذا الحقل مطلوب</p>
+                    </div>
+
+                    <div class="form-group">
+                      <label class="form-label" for="new-pass-confirm">تأكيد كلمة المرور <span class="req">*</span></label>
+                      <div class="input-icon">
+                        <i class="fas fa-circle-check"></i>
+                        <input class="form-control" type="password" id="new-pass-confirm" name="confirmPassword"
+                               autocomplete="new-password" placeholder="أعد كتابتها" dir="ltr"
+                               data-validate="required match:newPassword" aria-required="true">
+                        <button type="button" class="toggle-pass" data-target="#new-pass-confirm"
+                                aria-label="إظهار كلمة التأكيد" aria-pressed="false" title="إظهار كلمة التأكيد">
+                          <i class="fas fa-eye"></i>
+                        </button>
+                      </div>
+                      <p class="field-hint">تُستخدم أيقونة العين في كل حقل للمراجعة قبل الحفظ.</p>
+                      <p class="field-error"><i class="fas fa-circle-exclamation"></i> هذا الحقل مطلوب</p>
+                    </div>
+                  </div>
+
+                  <p class="field-error" id="password-error" role="alert"></p>
+
+                  <div class="flex wrap gap-12">
+                    <button type="submit" class="btn btn-primary">
+                      <i class="fas fa-floppy-disk"></i> تحديث كلمة المرور
+                    </button>
+                    <a href="contact.html" class="btn btn-outline-ink">
+                      <i class="fas fa-headset"></i> تعذّر عليك الدخول؟
+                    </a>
+                  </div>
+
+                  <div class="terms-note mt-2">
+                    <i class="fas fa-circle-info"></i>
+                    <p>
+                      في النسخة التجريبية لا تُرسَل كلمة المرور إلى أي خادم؛ تُخزَّن مشفّرة
+                      داخل ذاكرة المتصفح، والحساب التجريبي جاهز بكلمة
+                      <span dir="ltr">Areej2026</span> لتجرّب تغييرها.
+                    </p>
+                  </div>
+                </form>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-sm bg-cream">
+      <div class="container">
+        <div class="section-header text-center reveal">
+          <span class="section-tag">خدمة الأعضاء</span>
+          <h2 class="section-title">أي خدمة تحتاجها الآن؟</h2>
+          <p class="section-desc">روابط مباشرة لكل إجراء قد تحتاجه بعد الشراء من دار أَرِيج.</p>
+          <div class="section-rule"><i></i></div>
+        </div>
+        <div class="values-grid reveal">
+          <a href="track-order.html" class="value-card">
+            <i class="fas fa-location-crosshairs"></i>
+            <h3>تتبّع شحنة</h3>
+            <p>أدخل رقم الطلب وشاهد المراحل الخمس وموعد التوصيل المتوقع.</p>
+          </a>
+          <a href="invoice.html" class="value-card" id="help-invoice-link">
+            <i class="fas fa-file-invoice"></i>
+            <h3>الفاتورة الإلكترونية</h3>
+            <p>افتح فاتورة آخر طلب واضغط طباعة أو حفظ PDF بصيغة رسمية.</p>
+          </a>
+          <a href="faq.html#returns" class="value-card">
+            <i class="fas fa-rotate-left"></i>
+            <h3>الاستبدال والإرجاع</h3>
+            <p>أربع عشرة يوماً للإرجاع بشروط العبوة المختومة دون ختم.</p>
+          </a>
+          <a href="contact.html" class="value-card">
+            <i class="fas fa-headset"></i>
+            <h3>تواصل مع الدار</h3>
+            <p>920001234 أو واتساب أو نموذج مباشر يردّ عليك فريق العناية.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-slot"></div>
+
+  <script src="products.js"></script>
+  <script src="main.js"></script>
+  <script src="account.js"></script>
+</body>
+</html>

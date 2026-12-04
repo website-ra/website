@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>قائمة المفضلة | دار أَرِيج للعطور — عطورك المحفوظة للعودة إليها</title>
+  <meta name="description" content="راجع كل العطور التي حفظتها في قائمة المفضلة بدار أَرِيج، وانقلها إلى السلة بضغطة واحدة، أو أفرغ القائمة وابدأ اختياراً جديداً من اثني عشر عطراً فاخراً.">
+  <meta property="og:title" content="قائمة المفضلة | دار أَرِيج للعطور">
+  <meta property="og:description" content="كل عطورك المحفوظة في مكان واحد: نقل إلى السلة، إزالة فردية، وتفريغ بتأكيد — بدون تسجيل دخول.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="images/collection.jpg">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="responsive.css">
+</head>
+<body data-page="wishlist">
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="مسار التنقل">
+          <a href="index.html"><i class="fas fa-house"></i> الرئيسية</a>
+          <i class="fas fa-chevron-left"></i>
+          <span class="current">قائمة المفضلة</span>
+        </nav>
+
+        <h1 class="page-hero-title">قائمة <span>المفضلة</span></h1>
+        <p class="page-hero-desc">
+          كل عطر ضغطت على أيقونة القلب في بطاقته يحفظ هنا على جهازك، ويبقى بعد إغلاق المتصفح.
+          راجع قائمتك، وانقل ما استقرّ عليه رأيك إلى السلة، ودع الباقي ينتظر المناسبة القادمة.
+        </p>
+
+        <div class="page-hero-stats" id="wishlist-stats" aria-live="polite">
+          <div><i class="fas fa-heart"></i> <span id="wl-count">0</span> عطراً محفوظاً</div>
+          <div><i class="fas fa-coins"></i> قيمتها <span id="wl-value">0</span> ر.س</div>
+          <div><i class="fas fa-box-open"></i> المتوفر حالياً <span id="wl-stock">0</span></div>
+          <div><i class="fas fa-gem"></i> الأعلى تقييماً <span id="wl-top">—</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-sm" id="wishlist-section">
+      <div class="container container-wide">
+        <div class="shop-toolbar">
+          <p class="shop-results" id="wishlist-summary">قائمة المفضلة فارغة حتى الآن.</p>
+
+          <div class="shop-tools">
+            <button type="button" class="btn btn-primary btn-sm" id="wl-move-all" data-action="move-all">
+              <i class="fas fa-cart-arrow-down"></i> نقل الكل إلى السلة
+            </button>
+            <button type="button" class="btn btn-outline-ink btn-sm" id="wl-clear" data-action="ask-clear">
+              <i class="fas fa-circle-xmark"></i> تفريغ القائمة
+            </button>
+            <a href="shop.html" class="btn btn-dark btn-sm"><i class="fas fa-store"></i> متابعة التسوق</a>
+          </div>
+        </div>
+
+        <div class="terms-note hidden" id="wishlist-confirm" role="alert">
+          <i class="fas fa-triangle-exclamation"></i>
+          <div class="grow">
+            <b>تأكيد تفريغ قائمة المفضلة</b>
+            <p class="field-hint">
+              سيُزال <span id="confirm-count">0</span> عطراً من قائمتك على هذا الجهاز. لا يمكن التراجع بعد التأكيد،
+              لكن يمكنك إعادة أي عطر إلى المفضلة من بطاقته في المتجر.
+            </p>
+          </div>
+          <div class="flex gap-8 wrap">
+            <button type="button" class="btn btn-dark btn-sm" data-action="confirm-clear">
+              <i class="fas fa-circle-check"></i> نعم، أفرغ القائمة
+            </button>
+            <button type="button" class="btn btn-outline btn-sm" data-action="cancel-clear">
+              <i class="fas fa-xmark"></i> تراجع
+            </button>
+          </div>
+        </div>
+
+        <div class="products-grid" id="wishlist-grid" aria-live="polite"></div>
+        <div id="wishlist-empty"></div>
+
+        <p class="field-hint mt-2">
+          <i class="fas fa-circle-info text-gold"></i>
+          القائمة مرتّبة حسب تاريخ الإضافة، والأسعار المعروضة هي أسعار الحجم القياسي لكل عطر.
+        </p>
+      </div>
+    </section>
+
+    <section class="section-sm bg-cream" id="wishlist-suggest">
+      <div class="container container-wide">
+        <div class="section-head-row">
+          <div class="section-header">
+            <span class="section-tag"><i class="fas fa-wand-magic-sparkles"></i> اقتراحات الدار</span>
+            <h2 class="section-title">أضف إلى قائمتك <span>ما ينقصها</span></h2>
+            <div class="section-rule"><i class="fas fa-star-and-crescent"></i></div>
+            <p class="section-desc">
+              عطور لم تحفظها بعد، اختارها عطّارو الدار لهذا الأسبوع حسب الأكثر طلباً والأعلى تقييماً.
+            </p>
+          </div>
+          <a href="shop.html" class="btn btn-outline-ink"><i class="fas fa-sliders"></i> تصفّح كل العطور</a>
+        </div>
+
+        <div class="products-grid" id="suggest-grid"></div>
+
+        <div class="trust-row">
+          <div class="trust-item"><i class="fas fa-truck-fast"></i><span>شحن مجاني داخل السعودية للطلبات فوق 500 ر.س</span></div>
+          <div class="trust-item"><i class="fas fa-shield-halved"></i><span>زجاجة أصيلة مختومة من معمل الدار في الرياض</span></div>
+          <div class="trust-item"><i class="fas fa-rotate-left"></i><span>استبدال وإرجاع خلال 14 يوماً للأختام المغلقة</span></div>
+          <div class="trust-item"><i class="fas fa-headset"></i><span>خدمة العملاء 920001234 — السبت إلى الخميس</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-slot"></div>
+
+  <script src="products.js"></script>
+  <script src="main.js"></script>
+  <script src="wishlist.js"></script>
+</body>
+</html>

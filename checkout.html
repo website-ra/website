@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>إتمام الطلب | دار أَرِيج للعطور</title>
+  <meta name="description" content="أكمل طلبك من دار أَرِيج للعطور: بيانات العميل وعنوان التوصيل وخيارات الشحن والدفع الآمن، مع ملخص حي للإجماليات وفاتورة إلكترونية تُصدر فور تأكيد الطلب.">
+  <meta property="og:title" content="إتمام الطلب | دار أَرِيج للعطور">
+  <meta property="og:description" content="شحن قياسي ومستعجل لكل مناطق المملكة، ودفع بمدى أو البطاقة أو آبل باي أو تابي، وفاتورة ضريبية مبسّطة برقم طلب قابل للتتبع.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="images/hero_perfume.jpg">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="responsive.css">
+</head>
+<body data-page="checkout">
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="مسار التنقل">
+          <a href="index.html">الرئيسية</a>
+          <i class="fas fa-chevron-left"></i>
+          <a href="shop.html">المتجر</a>
+          <i class="fas fa-chevron-left"></i>
+          <a href="cart.html">سلة التسوق</a>
+          <i class="fas fa-chevron-left"></i>
+          <span class="current">إتمام الطلب</span>
+        </nav>
+        <h1 class="page-hero-title">إتمام <span>الطلب</span></h1>
+        <p class="page-hero-desc">ثلاث خطوات قليلة تفصلك عن عطرِك: بيانات العميل وعنوان التوصيل، ثم طريقة الشحن، ثم وسيلة الدفع. تُحدَّث الإجماليات أمامك في كل اختيار، وتُصدر فاتورة إلكترونية معتمدة برقم طلب قابل للتتبع لحظة التأكيد.</p>
+      </div>
+    </section>
+
+    <section class="section section-tight">
+      <div class="container">
+
+        <div class="steps-bar" role="list" aria-label="خطوات إتمام الطلب">
+          <span class="step active" role="listitem" data-step="1"><b data-step-num="1">1</b> بيانات العميل</span>
+          <span class="step-line" aria-hidden="true"></span>
+          <span class="step" role="listitem" data-step="2"><b data-step-num="2">2</b> الشحن</span>
+          <span class="step-line" aria-hidden="true"></span>
+          <span class="step" role="listitem" data-step="3"><b data-step-num="3">3</b> الدفع</span>
+          <span class="step-line" aria-hidden="true"></span>
+          <span class="step" role="listitem" data-step="4"><b data-step-num="4">4</b> إتمام الطلب</span>
+        </div>
+
+        <div id="checkout-empty" class="hidden"></div>
+
+        <form id="checkout-form" class="checkout-layout" novalidate aria-label="نموذج إتمام الطلب">
+          <div class="checkout-main stack-20">
+
+            <div class="demo-hint">
+              <i class="fas fa-circle-info"></i>
+              <p>متجر تجريبي: لا تُجرى أي عملية دفع حقيقية، وتُحفظ بيانات الطلب في متصفحك فقط عبر التخزين المحلي.</p>
+            </div>
+
+            <div class="panel-card checkout-block" data-step-group="1">
+              <h3><span class="num">1</span> بيانات العميل</h3>
+
+              <div id="user-greeting" class="terms-note hidden">
+                <i class="fas fa-user-check"></i>
+                <p>أهلاً بك، عبّأنا بياناتك من حسابك — حدّث ما يلزم منها لهذا الطلب.</p>
+              </div>
+
+              <div class="form-row mt-2">
+                <div class="form-group">
+                  <label class="form-label" for="fullname">الاسم الكامل <span class="req">*</span></label>
+                  <div class="input-icon">
+                    <i class="fas fa-user"></i>
+                    <input class="form-control" type="text" id="fullname" name="fullname"
+                           data-validate="required name" placeholder="مثال: نورة عبدالله القحطاني"
+                           autocomplete="name" maxlength="60">
+                  </div>
+                  <p class="field-error"><i class="fas fa-circle-exclamation"></i> هذا الحقل مطلوب</p>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="phone">رقم الجوال <span class="req">*</span></label>
+                  <div class="input-icon">
+                    <i class="fas fa-mobile-screen"></i>
+                    <input class="form-control" type="tel" id="phone" name="phone"
+                           data-validate="required phone" placeholder="05XXXXXXXX"
+                           inputmode="numeric" autocomplete="tel" maxlength="10">
+                  </div>
+                  <p class="field-error"><i class="fas fa-circle-exclamation"></i> هذا الحقل مطلوب</p>
+                  <p class="field-hint">نتواصل معك على هذا الرقم عند خروج الشحنة للتوصيل.</p>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="email">البريد الإلكتروني <span class="opt">(اختياري)</span></label>
+                <div class="input-icon">
+                  <i class="fas fa-envelope"></i>
+                  <input class="form-control" type="email" id="email" name="email"
+                         data-validate="email" placeholder="name@example.com" autocomplete="email">
+                </div>
+                <p class="field-error"><i class="fas fa-circle-exclamation"></i> هذا الحقل مطلوب</p>
+                <p class="field-hint">نرسل إليه نسخة الفاتورة وتحديثات حالة الطلب إن أضفته.</p>
+              </div>
+
+              <p class="secure-note" id="guest-hint">
+                <i class="fas fa-right-to-bracket"></i>
+                <a href="login.html?redirect=checkout.html" class="btn-link">لديك حساب لدينا؟ سجّل الدخول لإكمال أسرع</a>
+              </p>
+            </div>
+
+            <div class="panel-card checkout-block" data-step-group="1">
+              <h3><span class="num">2</span> عنوان التوصيل</h3>
+
+              <div class="form-row-3">
+                <div class="form-group">
+                  <label class="form-label" for="region">المنطقة <span class="req">*</span></label>
+                  <div class="input-icon">
+                    <i class="fas fa-map-location-dot"></i>
+                    <select class="form-control" id="region" name="region" data-validate="required" data-msg-required="اختر المنطقة">
+                      <option value="">اختر المنطقة</option>
+                      <option value="الرياض">الرياض</option>
+                      <option value="مكة المكرمة">مكة المكرمة</option>
+                      <option value="المدينة المنورة">المدينة المنورة</option>
+                      <option value="المنطقة الشرقية">المنطقة الشرقية</option>
+                      <option value="عسير">عسير</option>
+                      <option value="القصيم">القصيم</option>
+                      <option value="تبوك">تبوك</option>
+                      <option value="حائل">حائل</option>
+                      <option value="الجوف">الجوف</option>
+                      <option value="نجران">نجران</option>
+                      <option value="جازان">جازان</option>
+                      <option value="الباحة">الباحة</option>
+                      <option value="الحدود الشمالية">الحدود الشمالية</option>
+                    </select>
+                  </div>
+                  <p class="field-error"><i class="fas fa-circle-exclamation"></i> هذا الحقل مطلوب</p>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="city">المدينة <span class="req">*</span></label>
+                  <div class="input-icon">
+                    <i class="fas fa-city"></i>
+                    <select class="form-control" id="city" name="city" data-validate="required city" data-msg-required="اختر المدينة">
+                      <option value="">اختر المنطقة أولاً</option>
+                    </select>
+                  </div>
+                  <p class="field-error"><i class="fas fa-circle-exclamation"></i> هذا الحقل مطلوب</p>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="district">الحي <span class="req">*</span></label>
+                  <div class="input-icon">
+                    <i class="fas fa-location-dot"></i>
+                    <input class="form-control" type="text" id="district" name="district"
+                           data-validate="required" data-msg-required="اكتب اسم الحي"
+                           placeholder="مثال: حي الملقا" maxlength="40">
+                  </div>
+                  <p class="field-error"><i class="fas fa-circle-exclamation"></i> هذا الحقل مطلوب</p>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="street">العنوان التفصيلي <span class="req">*</span></label>
+                <textarea class="form-control" id="street" name="street" rows="3"
+                          data-validate="required min8 max200" data-msg-required="اكتب الشارع ورقم المبنى أو المعلم القريب"
+                          placeholder="اسم الشارع، رقم المبنى، رقم الشقة، وأقرب معلم يسهّل على المندوب الوصول."></textarea>
+                <p class="field-error"><i class="fas fa-circle-exclamation"></i> هذا الحقل مطلوب</p>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="postal">الرمز البريدي <span class="opt">(اختياري)</span></label>
+                  <div class="input-icon">
+                    <i class="fas fa-hashtag"></i>
+                    <input class="form-control" type="text" id="postal" name="postal"
+                           data-validate="postal" placeholder="12345" inputmode="numeric" maxlength="10">
+                  </div>
+                  <p class="field-error"><i class="fas fa-circle-exclamation"></i> هذا الحقل مطلوب</p>
+                  <p class="field-hint">خمسة أرقام، ويساعد شركة الشحن على تحديد نطاق التوصيل بدقة.</p>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="shipping-window">فترة التوصيل المفضّلة</label>
+                  <div class="input-icon">
+                    <i class="fas fa-clock"></i>
+                    <select class="form-control" id="shipping-window" name="shippingWindow">
+                      <option value="أي وقت خلال اليوم">أي وقت خلال اليوم</option>
+                      <option value="صباحاً (9 صباحاً - 12 ظهراً)">صباحاً (9 صباحاً - 12 ظهراً)</option>
+                      <option value="بعد الظهر (1 ظهراً - 5 مساءً)">بعد الظهر (1 ظهراً - 5 مساءً)</option>
+                      <option value="مساءً (5 مساءً - 10 مساءً)">مساءً (5 مساءً - 10 مساءً)</option>
+                    </select>
+                  </div>
+                  <p class="field-hint">نُبلّغ شركة الشحن برغبتك، وقد يتأخر التوصيل قليلاً بحسب المسار.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel-card checkout-block" data-step-group="2">
+              <h3><span class="num">3</span> طريقة الشحن</h3>
+
+              <div class="option-grid">
+                <label class="radio-card selected" data-ship-card="standard">
+                  <input type="radio" name="shippingMethod" value="standard" checked aria-label="شحن قياسي من ثلاثة إلى خمسة أيام عمل">
+                  <span class="radio-card-icon"><i class="fas fa-truck"></i></span>
+                  <span class="radio-card-body">
+                    <span class="radio-card-title">شحن قياسي</span>
+                    <span class="radio-card-desc">من 3 إلى 5 أيام عمل • مجاني للطلبات فوق 500 ر.س</span>
+                  </span>
+                  <span class="radio-card-price" data-ship-price="standard">25 ر.س</span>
+                </label>
+
+                <label class="radio-card" data-ship-card="express">
+                  <input type="radio" name="shippingMethod" value="express" aria-label="شحن مستعجل خلال أربع وعشرين إلى ثماني وأربعين ساعة">
+                  <span class="radio-card-icon"><i class="fas fa-truck-fast"></i></span>
+                  <span class="radio-card-body">
+                    <span class="radio-card-title">شحن مستعجل</span>
+                    <span class="radio-card-desc">خلال 24 - 48 ساعة عمل • الأولوية في التجهيز</span>
+                  </span>
+                  <span class="radio-card-price" data-ship-price="express">45 ر.س</span>
+                </label>
+
+                <label class="radio-card" data-ship-card="pickup">
+                  <input type="radio" name="shippingMethod" value="pickup" aria-label="استلام من متجر الرياض">
+                  <span class="radio-card-icon"><i class="fas fa-store"></i></span>
+                  <span class="radio-card-body">
+                    <span class="radio-card-title">استلام من متجر الرياض</span>
+                    <span class="radio-card-desc">بوليفار الملك عبدالعزيز، حي الملقا • جاهز خلال ساعتين</span>
+                  </span>
+                  <span class="radio-card-price" data-ship-price="pickup">مجاني</span>
+                </label>
+              </div>
+
+              <div class="terms-note mt-3 hidden" id="pickup-note">
+                <i class="fas fa-store"></i>
+                <p>الاستلام من الفرع من السبت إلى الخميس، من 9 صباحاً حتى 10 مساءً. نُرسل لك رسالة جاهزية الطلب مع رقم الطلب لإبرازه عند الكاشير.</p>
+              </div>
+
+              <div class="form-group mt-3">
+                <label class="form-label" for="notes">ملاحظات التوصيل <span class="opt">(اختياري)</span></label>
+                <textarea class="form-control" id="notes" name="notes" rows="3"
+                          data-validate="max200"
+                          placeholder="مثال: الاتصال قبل الوصول، أو التسليم من الاستقبال، أو إهداء مع تغليف فاخر."></textarea>
+                <p class="field-error"><i class="fas fa-circle-exclamation"></i> هذا الحقل مطلوب</p>
+                <p class="field-hint"><span id="notes-count">0</span> / 200 حرف</p>
+              </div>
+            </div>
+
+            <div class="panel-card checkout-block" data-step-group="3">
+              <h3><span class="num">4</span> طريقة الدفع</h3>
+
+              <div class="option-grid two">
+                <label class="radio-card selected" data-pay-card="mada">
+                  <input type="radio" name="paymentMethod" value="mada" checked aria-label="الدفع عبر مدى">
+                  <span class="radio-card-icon"><i class="fas fa-building-columns"></i></span>
+                  <span class="radio-card-body">
+                    <span class="radio-card-title">مدى</span>
+                    <span class="radio-card-desc">بطاقة مدى السعودية • تأكيد عبر رسالة نصية</span>
+                  </span>
+                </label>
+
+                <label class="radio-card" data-pay-card="card">
+                  <input type="radio" name="paymentMethod" value="card" aria-label="الدفع ببطاقة ائتمانية أو خصم">
+                  <span class="radio-card-icon"><i class="fas fa-credit-card"></i></span>
+                  <span class="radio-card-body">
+                    <span class="radio-card-title">بطاقة ائتمانية</span>
+                    <span class="radio-card-desc">فيزا • ماستركارد • أمريكان إكسبرس</span>
+                  </span>
+                </label>
+
+                <label class="radio-card" data-pay-card="applepay">
+                  <input type="radio" name="paymentMethod" value="applepay" aria-label="الدفع عبر آبل باي">
+                  <span class="radio-card-icon"><i class="fab fa-cc-apple-pay"></i></span>
+                  <span class="radio-card-body">
+                    <span class="radio-card-title">آبل باي</span>
+                    <span class="radio-card-desc">دفع سريع بلمسة واحدة من جهازك</span>
+                  </span>
+                </label>
+
+                <label class="radio-card" data-pay-card="tabby">
+                  <input type="radio" name="paymentMethod" value="tabby" aria-label="التقسيط عبر تابي على أربع دفعات">
+                  <span class="radio-card-icon"><i class="fas fa-calendar-check"></i></span>
+                  <span class="radio-card-body">
+                    <span class="radio-card-title">تابي</span>
+                    <span class="radio-card-desc">تقسيط على 4 دفعات بدون فوائد</span>
+                  </span>
+                </label>
+
+                <label class="radio-card" data-pay-card="cod">
+                  <input type="radio" name="paymentMethod" value="cod" aria-label="الدفع عند الاستلام">
+                  <span class="radio-card-icon"><i class="fas fa-money-bill-wave"></i></span>
+                  <span class="radio-card-body">
+                    <span class="radio-card-title">الدفع عند الاستلام</span>
+                    <span class="radio-card-desc">نقداً أو بالشبكة لدى مندوب الشحن</span>
+                  </span>
+                </label>
+              </div>
+
+              <div class="card-payment-fields hidden" id="card-fields">
+                <div class="card-preview" aria-hidden="true">
+                  <div class="flex flex-between">
+                    <span class="chip"></span>
+                    <b id="cardPreviewBrand">مدى</b>
+                  </div>
+                  <div class="card-number" id="cardPreviewNumber">•••• •••• •••• ••••</div>
+                  <div class="card-foot">
+                    <div>
+                      <span>صاحب البطاقة</span>
+                      <b id="cardPreviewName">الاسم على البطاقة</b>
+                    </div>
+                    <div>
+                      <span>تاريخ الانتهاء</span>
+                      <b id="cardPreviewExpiry">الشهر/السنة</b>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label" for="cardNumber">رقم البطاقة <span class="req">*</span></label>
+                    <div class="input-icon">
+                      <i class="fas fa-credit-card"></i>
+                      <input class="form-control" type="text" id="cardNumber" name="cardNumber"
+                             data-validate="required card" placeholder="0000 0000 0000 0000"
+                             inputmode="numeric" autocomplete="cc-number" maxlength="19"
+                             aria-describedby="cardSecureHint">
+                    </div>
+                    <p class="field-error"><i class="fas fa-circle-exclamation"></i> هذا الحقل مطلوب</p>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="cardName">الاسم على البطاقة <span class="req">*</span></label>
+                    <div class="input-icon">
+                      <i class="fas fa-user"></i>
+                      <input class="form-control" type="text" id="cardName" name="cardName"
+                             data-validate="required name" placeholder="كما هو مطبوع على البطاقة"
+                             autocomplete="cc-name" maxlength="60">
+                    </div>
+                    <p class="field-error"><i class="fas fa-circle-exclamation"></i> هذا الحقل مطلوب</p>
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label" for="cardExpiry">تاريخ الانتهاء <span class="req">*</span></label>
+                    <div class="input-icon">
+                      <i class="fas fa-calendar-days"></i>
+                      <input class="form-control" type="text" id="cardExpiry" name="cardExpiry"
+                             data-validate="required expiry" placeholder="01/29"
+                             inputmode="numeric" autocomplete="cc-exp" maxlength="5">
+                    </div>
+                    <p class="field-error"><i class="fas fa-circle-exclamation"></i> هذا الحقل مطلوب</p>
+                    <p class="field-hint">بصيغة الشهر/السنة، مثل: يناير 29 تكتب 01/29.</p>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="cardCvv">رمز التحقق <span class="req">*</span></label>
+                    <div class="input-icon">
+                      <i class="fas fa-lock"></i>
+                      <input class="form-control" type="password" id="cardCvv" name="cardCvv"
+                             data-validate="required cvv" placeholder="000"
+                             inputmode="numeric" autocomplete="cc-csc" maxlength="4">
+                    </div>
+                    <p class="field-error"><i class="fas fa-circle-exclamation"></i> هذا الحقل مطلوب</p>
+                    <p class="field-hint">ثلاثة أرقام مطبوعة في ظهر البطاقة.</p>
+                  </div>
+                </div>
+
+                <p class="secure-note" id="cardSecureHint">
+                  <i class="fas fa-shield-halved"></i>
+                  لا نحتفظ برقم البطاقة بعد إتمام الطلب — تُحفظ آخر أربعة أرقام فقط في الفاتورة.
+                </p>
+              </div>
+
+              <div class="terms-note mt-3 hidden" id="tabby-note">
+                <i class="fas fa-calendar-check"></i>
+                <p>تابي: تُقسَّم قيمة الطلب على 4 دفعات شهرية متساوية بدون فوائد، تُخصم الدفعة الأولى عند تأكيد الطلب، وتخضع الدفعة الأولى لنفس قيمة الفاتورة المعروضة.</p>
+              </div>
+              <div class="terms-note mt-3 hidden" id="applepay-note">
+                <i class="fas fa-cc-apple-pay"></i>
+                <p>آبل باي: بعد تأكيد الطلب تُفتح محفظتك لتأكيد العملية ببصمة الوجه أو اللمس، ولا تُشارك أرقام بطاقاتك مع الدار.</p>
+              </div>
+              <div class="terms-note mt-3 hidden" id="cod-note">
+                <i class="fas fa-money-bill-wave"></i>
+                <p>الدفع عند الاستلام: يستلم المندوب القيمة نقداً أو عبر جهاز الشبكة عند بابك. تُصدر الفاتورة بحالة «عند الاستلام» حتى يتم التحصيل فعلياً.</p>
+              </div>
+              <div class="terms-note mt-3 hidden" id="mada-note">
+                <i class="fas fa-building-columns"></i>
+                <p>مدى: ستصلك رسالة نصية برمز تحقق من بنكك المسجّل لإكمال عملية الخصم بعد تأكيد الطلب. لا حاجة لإدخال رمز التحقق هنا.</p>
+              </div>
+            </div>
+          </div>
+
+          <aside class="order-summary-card summary-card" aria-label="ملخص الطلب">
+            <h3 class="summary-title">ملخص الطلب</h3>
+            <p class="summary-sub" id="summary-count">جارٍ حساب السلة…</p>
+
+            <div id="summary-items"></div>
+
+            <div class="free-shipping-progress" id="free-ship-box">
+              <p id="free-ship-text">أضف <strong>500 ر.س</strong> للحصول على شحن مجاني.</p>
+              <div class="bar"><span id="free-ship-bar"></span></div>
+            </div>
+
+            <div class="coupon-form">
+              <input class="form-control" type="text" id="coupon-input" placeholder="كود الخصم"
+                     aria-label="كود الخصم" autocomplete="off" maxlength="20">
+              <button type="button" class="btn btn-dark" id="coupon-apply" aria-label="تطبيق كود الخصم">
+                <i class="fas fa-tag"></i> تطبيق
+              </button>
+            </div>
+            <div id="coupon-state"></div>
+            <p class="field-hint">أكواد للتجربة: ARIG10 (10%) • OUD20 (20%) • WELCOME50 (50 ر.س) • FREESHIP (شحن مجاني)</p>
+
+            <div class="mt-2">
+              <div class="totals-row">
+                <span><i class="fas fa-bag-shopping"></i> المجموع الفرعي</span>
+                <span id="sum-subtotal">0 ر.س</span>
+              </div>
+              <div class="totals-row" id="row-discount">
+                <span><i class="fas fa-percent"></i> الخصم</span>
+                <span id="sum-discount">—</span>
+              </div>
+              <div class="totals-row" id="row-shipping">
+                <span><i class="fas fa-truck"></i> الشحن</span>
+                <span id="sum-shipping">25 ر.س</span>
+              </div>
+              <div class="totals-row">
+                <span><i class="fas fa-receipt"></i> ضريبة القيمة المضافة 15%</span>
+                <span id="sum-vat">0 ر.س</span>
+              </div>
+              <div class="totals-row total">
+                <span>الإجمالي</span>
+                <span id="sum-total">0 <small>ر.س</small></span>
+              </div>
+            </div>
+
+            <div class="form-group mt-3">
+              <label class="check-row">
+                <input type="checkbox" id="terms" name="terms" data-validate="required"
+                       data-msg-required="يجب الموافقة على الشروط للمتابعة">
+                <span>أوافق على <a href="faq.html">الشروط والأحكام وسياسة الخصوصية</a> لدى دار أَرِيج، وأقرّ بصحة بيانات التوصيل المدخلة.</span>
+              </label>
+              <p class="field-error"><i class="fas fa-circle-exclamation"></i> يجب الموافقة على الشروط للمتابعة</p>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg btn-block" id="place-order">
+              <i class="fas fa-lock"></i> <span id="place-order-label">تأكيد الطلب وإتمام الدفع</span>
+            </button>
+
+            <p class="secure-note"><i class="fas fa-shield-halved"></i> اتصال مشفّر • لا نحتفظ ببيانات البطاقة كاملة</p>
+            <div class="pay-marks" aria-hidden="true">
+              <i class="fas fa-building-columns" title="مدى"></i>
+              <i class="fab fa-cc-visa" title="فيزا"></i>
+              <i class="fab fa-cc-mastercard" title="ماستركارد"></i>
+              <i class="fab fa-cc-apple-pay" title="آبل باي"></i>
+              <i class="fas fa-calendar-check" title="تابي"></i>
+              <i class="fas fa-money-bill-wave" title="الدفع عند الاستلام"></i>
+            </div>
+            <p class="secure-note">
+              <i class="fas fa-pen-to-square"></i>
+              <a href="cart.html" class="btn-link">العودة إلى السلة وتعديل العناصر</a>
+            </p>
+          </aside>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-slot"></div>
+
+  <script src="products.js"></script>
+  <script src="main.js"></script>
+  <script src="checkout.js"></script>
+</body>
+</html>

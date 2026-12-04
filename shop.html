@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>متجر العطور | دار أَرِيج للعطور — رجالي ونسائي وللجنسين ومجموعة فاخرة</title>
+  <meta name="description" content="تسوّق اثني عشر عطراً فاخراً من دار أَرِيج: عطور رجالية ونسائية وللجنسين ومجموعة فاخرة، مع فلترة بالتصنيف والعائلة العطرية والتركيز والسعر والتقييم، وشحن مجاني فوق 500 ر.س.">
+  <meta property="og:title" content="متجر أَرِيج | اثنا عشر عطراً من قلب الرياض">
+  <meta property="og:description" content="فلترة ذكية بالتصنيف والعائلة العطرية والتركيز ونطاق السعر والتقييم، مع عرض شبكة أو قائمة وروابط قابلة للمشاركة.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="images/hero_perfume.jpg">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="responsive.css">
+</head>
+<body data-page="shop">
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="مسار التنقل">
+          <a href="index.html"><i class="fas fa-house"></i> الرئيسية</a>
+          <i class="fas fa-chevron-left"></i>
+          <span class="current">المتجر</span>
+        </nav>
+
+        <h1 class="page-hero-title">متجر <span>أَرِيج</span> — اثنا عشر عطراً مصنوعة في الرياض</h1>
+        <p class="page-hero-desc">
+          كل قارورة في هذه المجموعة قُطِّرت من خامات مختارة: عود كمبودي وهندي، ورد طائفي، ياسمين مصري،
+          مسك أبيض، ولبان حُوجي. صفِّ النتائج بالتصنيف أو العائلة العطرية أو التركيز أو نطاق السعر،
+          واحفظ اختياراتك لتعود إليها في أي وقت.
+        </p>
+
+        <div class="page-hero-stats" id="shop-stats" aria-live="polite">
+          <div><i class="fas fa-flask"></i> <span id="stat-total">12</span> عطراً متاحاً</div>
+          <div><i class="fas fa-layer-group"></i> <span id="stat-categories">4</span> تصنيفات</div>
+          <div><i class="fas fa-spa"></i> <span id="stat-families">12</span> عائلة عطرية</div>
+          <div><i class="fas fa-tag"></i> الأسعار من <span id="stat-cheapest">240</span> ر.س</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-sm">
+      <div class="container container-wide">
+        <div class="shop-layout">
+          <aside class="filters-card" id="filters-card" aria-label="أدوات تصفية العطور">
+            <div class="filters-head">
+              <h3><i class="fas fa-filter"></i> تصفية النتائج</h3>
+              <button type="button" class="filters-clear" id="filters-clear">
+                <i class="fas fa-rotate-left"></i> مسح
+              </button>
+            </div>
+
+            <div class="filter-group">
+              <h4>التصنيف <i class="fas fa-chevron-down"></i></h4>
+              <div class="filter-body">
+                <div class="filter-options" id="filter-categories"></div>
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <h4>العائلة العطرية <i class="fas fa-chevron-down"></i></h4>
+              <div class="filter-body">
+                <div class="chip-row" id="filter-families"></div>
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <h4>التركيز <i class="fas fa-chevron-down"></i></h4>
+              <div class="filter-body">
+                <div class="filter-options" id="filter-concentrations"></div>
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <h4>نطاق السعر <i class="fas fa-chevron-down"></i></h4>
+              <div class="filter-body">
+                <div class="price-range-inputs">
+                  <input type="number" class="form-control" id="price-min-input" inputmode="numeric" aria-label="أقل سعر بالريال">
+                  <span>إلى</span>
+                  <input type="number" class="form-control" id="price-max-input" inputmode="numeric" aria-label="أعلى سعر بالريال">
+                </div>
+                <div class="range-slider" id="price-slider">
+                  <span class="range-fill" id="price-fill"></span>
+                  <input type="range" id="price-min-range" aria-label="الحد الأدنى للسعر">
+                  <input type="range" id="price-max-range" aria-label="الحد الأعلى للسعر">
+                </div>
+                <p class="field-hint">حدود المجموعة: <span id="price-bounds">240 — 890</span> ر.س · اسحب المقبضين أو اكتب الرقمين.</p>
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <h4>حد أدنى للتقييم <i class="fas fa-chevron-down"></i></h4>
+              <div class="filter-body">
+                <div class="chip-row" id="filter-rating"></div>
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <h4>التوفر <i class="fas fa-chevron-down"></i></h4>
+              <div class="filter-body">
+                <div class="filter-options">
+                  <label class="filter-option">
+                    <input type="checkbox" id="filter-stock">
+                    <span>المتوفر في المخزون فقط</span>
+                    <span class="count" id="count-stock">0</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </aside>
+
+          <div id="shop-results-col">
+            <div class="shop-toolbar">
+              <p class="shop-results" id="shop-results" aria-live="polite">جارٍ تجهيز المجموعة…</p>
+
+              <div class="shop-tools">
+                <button type="button" class="btn btn-outline-ink btn-sm hidden" id="shop-filters-toggle"
+                        aria-controls="filters-card" aria-expanded="false">
+                  <i class="fas fa-filter"></i> الفلاتر
+                </button>
+
+                <input type="search" class="form-control" id="shop-search"
+                       placeholder="ابحث بالاسم أو الوسم أو المكوّن…"
+                       aria-label="بحث في العطور" autocomplete="off">
+
+                <div class="sort-field">
+                  <label for="shop-sort">الترتيب</label>
+                  <select class="form-control" id="shop-sort" aria-label="ترتيب النتائج">
+                    <option value="popular">الأكثر شعبية</option>
+                    <option value="newest">الأحدث وصولاً</option>
+                    <option value="price-asc">السعر: الأقل فالأعلى</option>
+                    <option value="price-desc">السعر: الأعلى فالأقل</option>
+                    <option value="rating">الأعلى تقييماً</option>
+                    <option value="name">الاسم أبجدياً</option>
+                  </select>
+                </div>
+
+                <div class="view-toggle" role="group" aria-label="طريقة العرض">
+                  <button type="button" data-view="grid" class="active" aria-label="عرض شبكي" title="عرض شبكي">
+                    <i class="fas fa-table-cells-large"></i>
+                  </button>
+                  <button type="button" data-view="list" aria-label="عرض قائمة" title="عرض قائمة">
+                    <i class="fas fa-list"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="active-filters" id="active-filters" aria-label="الفلاتر المفعّلة"></div>
+
+            <div class="products-grid" id="products-grid" aria-live="polite"></div>
+            <div id="shop-empty"></div>
+
+            <p class="field-hint mt-2">
+              <i class="fas fa-circle-info text-gold"></i>
+              تُحفظ فلاترك تلقائياً على هذا الجهاز، ويتحدّث رابط الصفحة لمشاركتها كما هي.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-sm bg-cream">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag"><i class="fas fa-wand-magic-sparkles"></i> دليلك قبل الشراء</span>
+          <h2 class="section-title">لم تجد <span>عطرك</span>؟</h2>
+          <div class="section-rule"><i class="fas fa-star-and-crescent"></i></div>
+          <p class="section-desc">
+            ثلاث دقائق مع هذا الدار تختصر عليك عناء التجربة: اعرف الفرق بين التركيزين ثم اقرأ نصائح
+            العطّارين في الدار، وإن بقي سؤال فخدمة العملاء على بُعد اتصال واحد.
+          </p>
+        </div>
+
+        <div class="split-2">
+          <article class="panel-card reveal">
+            <div class="panel-head">
+              <h3><i class="fas fa-flask"></i> مقارنة سريعة: EDP أم EDT أم Extrait؟</h3>
+              <a href="faq.html" class="btn btn-link">الأسئلة الشائعة</a>
+            </div>
+
+            <div class="detail-notes">
+              <div class="note-box">
+                <i class="fas fa-droplet"></i>
+                <small>أو دو بارفان</small>
+                <b>EDP</b>
+              </div>
+              <div class="note-box">
+                <i class="fas fa-wind"></i>
+                <small>أو دو تواليت</small>
+                <b>EDT</b>
+              </div>
+              <div class="note-box">
+                <i class="fas fa-gem"></i>
+                <small>إكسترا دو بارفان</small>
+                <b>Extrait</b>
+              </div>
+            </div>
+
+            <div class="spec-list">
+              <div><i class="fas fa-percent"></i><span class="spec-k">نسبة الزيت العطري</span><span class="spec-v">EDP: 15 — 20%</span></div>
+              <div><i class="fas fa-percent"></i><span class="spec-k">نسبة الزيت العطري</span><span class="spec-v">EDT: 5 — 15%</span></div>
+              <div><i class="fas fa-hourglass-half"></i><span class="spec-k">ثبات متوقع</span><span class="spec-v">EDP: 6 — 8 ساعات</span></div>
+              <div><i class="fas fa-hourglass-half"></i><span class="spec-k">ثبات متوقع</span><span class="spec-v">EDT: 3 — 5 ساعات</span></div>
+              <div><i class="fas fa-fire"></i><span class="spec-k">فوحان</span><span class="spec-v">Extrait: الأقوى والأثقل</span></div>
+              <div><i class="fas fa-sun"></i><span class="spec-k">الأنسب صيفاً</span><span class="spec-v">EDT الخفيف المنعش</span></div>
+              <div><i class="fas fa-moon"></i><span class="spec-k">الأنسب للسهرة</span><span class="spec-v">EDP و Extrait</span></div>
+              <div><i class="fas fa-crown"></i><span class="spec-k">للاقتناء والمناسبات</span><span class="spec-v">Extrait بقطرات قليلة</span></div>
+            </div>
+
+            <p class="text-muted">
+              في مجموعة الدار: التركيز الأعلى (Extrait) موجود في المجموعة الفاخرة مثل «ورد الطائف» و«ليالي العود الملكي»،
+              أما الاستخدام اليومي فنرشّح له أو دو تواليت مثل «صدى الصندل» و«زهر النارنج».
+            </p>
+
+            <div class="chip-row mt-2">
+              <a class="chip" href="shop.html?concentration=EDP">تصفّح أو دو بارفان</a>
+              <a class="chip" href="shop.html?concentration=EDT">تصفّح أو دو تواليت</a>
+              <a class="chip" href="shop.html?concentration=Extrait">تصفّح الإكسترا</a>
+            </div>
+          </article>
+
+          <article class="panel-card reveal reveal-delay-1">
+            <div class="panel-head">
+              <h3><i class="fas fa-lightbulb"></i> نصائح اختيار العطر من عطّاري الدار</h3>
+              <a href="contact.html" class="btn btn-link">استشارة عطرية</a>
+            </div>
+
+            <ul class="stack-16">
+              <li class="flex gap-12">
+                <i class="fas fa-check text-gold"></i>
+                <span>جرّب العطر على الجلد لا على الورق: حرارة الجسم تكشف قلب الرائحة بعد عشرين دقيقة، وقد تبدو مختلفاً تماماً.</span>
+              </li>
+              <li class="flex gap-12">
+                <i class="fas fa-check text-gold"></i>
+                <span>لا تشمّ أكثر من أربعة عطور في الجلسة الواحدة، ورائحة البن بين اثنتين تعيد أنفك إلى الصفر.</span>
+              </li>
+              <li class="flex gap-12">
+                <i class="fas fa-check text-gold"></i>
+                <span>اربط التركيز بالفصل: أو دو تواليت للنهار والصيف، وأو دو بارفان للدوام، والإكسترا للمجالس والشتاء.</span>
+              </li>
+              <li class="flex gap-12">
+                <i class="fas fa-check text-gold"></i>
+                <span>ضع العطر على نقاط النبض: المعصم وخلف الأذن وأسفل الرقبة، ولا تفرك المعصمين حتى لا تكسر جزيئات القمة.</span>
+              </li>
+              <li class="flex gap-12">
+                <i class="fas fa-check text-gold"></i>
+                <span>اقرأ هرم الروائح قبل الشراء: إن أعجبتك قاعدة العطر فهو الأنسب لك، لأنّها الأثر الذي يبقى معك ساعات.</span>
+              </li>
+              <li class="flex gap-12">
+                <i class="fas fa-check text-gold"></i>
+                <span>ابدأ بحجم 30 مل قبل اقتناء الحجم الكبير، واحفظ الزجاجة مغلقة بعيداً عن الشمس والحرارة.</span>
+              </li>
+            </ul>
+
+            <div class="trust-row">
+              <div class="trust-item"><i class="fas fa-truck-fast"></i><span>شحن مجاني داخل السعودية للطلبات فوق 500 ر.س</span></div>
+              <div class="trust-item"><i class="fas fa-rotate-left"></i><span>استبدال وإرجاع خلال 14 يوماً للأختام المغلقة</span></div>
+            </div>
+
+            <div class="flex gap-12 wrap mt-3">
+              <a href="tel:920001234" class="btn btn-dark btn-sm"><i class="fas fa-phone-volume"></i> اتصل بـ 920001234</a>
+              <a href="https://wa.me/966500000000" class="btn btn-outline-ink btn-sm"><i class="fab fa-whatsapp"></i> استشرنا على واتساب</a>
+              <a href="wishlist.html" class="btn btn-outline btn-sm"><i class="far fa-heart"></i> قائمة المفضلة</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-slot"></div>
+
+  <script src="products.js"></script>
+  <script src="main.js"></script>
+  <script src="shop.js"></script>
+</body>
+</html>

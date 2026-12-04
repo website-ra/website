@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الفاتورة الضريبية | دار أَرِيج للعطور</title>
+  <meta name="description" content="فاتورة ضريبية مبسّطة لطلبك من دار أَرِيج للعطور: بيانات العميل والعنوان وجدول الأصناف والضريبة والإجمالي، مع الطباعة أو الحفظ نسخة PDF ونسخ رقم الطلب للتتبع.">
+  <meta property="og:title" content="فاتورة ضريبية مبسّطة | دار أَرِيج للعطور">
+  <meta property="og:description" content="فاتورة إلكترونية معتمدة قابلة للتحقق برقم الطلب، مع بيانات الدار الضريبية وسياسة الإرجاع خلال 14 يوماً.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="images/hero_perfume.jpg">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="responsive.css">
+  <style>/* خاص بصفحة الفاتورة: توسيع صندوق الملاحظات ليمتد تحت صندوقَي الفاتورة والشحن */ .invoice-bodies > .invoice-box:nth-child(3) { grid-column: 1 / -1; }</style>
+</head>
+<body data-page="invoice">
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="مسار التنقل">
+          <a href="index.html">الرئيسية</a>
+          <i class="fas fa-chevron-left"></i>
+          <a href="checkout.html">إتمام الطلب</a>
+          <i class="fas fa-chevron-left"></i>
+          <span class="current">الفاتورة</span>
+        </nav>
+        <h1 class="page-hero-title">فاتورة <span>ضريبية مبسّطة</span></h1>
+        <p class="page-hero-desc" id="invoice-hero-note">احتفظ بهذه الصفحة أو اطبعها؛ بيانات الفاتورة محفوظة في متصفحك ويمكن استعادتها في أي وقت من قائمة طلباتك.</p>
+      </div>
+    </section>
+
+    <section class="section section-tight bg-cream">
+      <div class="container">
+        <div class="invoice-actions" id="invoice-actions">
+          <button type="button" class="btn btn-outline-ink" id="btn-back-shop">
+            <i class="fas fa-store"></i> العودة للمتجر
+          </button>
+          <a class="btn btn-dark" href="track-order.html" id="btn-track-order">
+            <i class="fas fa-truck-fast"></i> تتبّع الطلب
+          </a>
+          <button type="button" class="btn btn-outline-ink" id="btn-copy-order">
+            <i class="fas fa-copy"></i> نسخ رقم الطلب
+          </button>
+          <button type="button" class="btn btn-primary" id="btn-print-invoice">
+            <i class="fas fa-print"></i> طباعة أو حفظ PDF
+          </button>
+        </div>
+
+        <div id="invoice-mount" role="region" aria-label="تفاصيل الفاتورة"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-slot"></div>
+
+  <script src="products.js"></script>
+  <script src="main.js"></script>
+  <script src="checkout.js"></script>
+</body>
+</html>

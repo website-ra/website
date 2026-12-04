@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تتبع شحنتك | دار أَرِيج للعطور</title>
+  <meta name="description" content="تتبع طلبك من دار أَرِيج للعطور برقم الطلب أو رقم الشحن: خمس مراحل واضحة، وموعد توصيل متوقع، وعنوان التوصيل ومحتويات الشحنة والإجماليات.">
+  <meta property="og:title" content="تتبع شحنتك — دار أَرِيج للعطور">
+  <meta property="og:description" content="أدخل رقم الطلب وشاهد مراحل الشحن الخمس وموعد التوصيل المتوقع وتفاصيل الشحنة كاملة.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="images/hero_perfume.jpg">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="responsive.css">
+</head>
+<body data-page="track-order">
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="مسار الصفحة">
+          <a href="index.html">الرئيسية</a>
+          <i class="fas fa-angle-left"></i>
+          <span class="current">تتبع الطلب</span>
+        </nav>
+        <h1 class="page-hero-title">تتبّع <span>شحنتك</span></h1>
+        <p class="page-hero-desc">
+          من لحظة ضغطك «إتمام الطلب» حتى وصول العلبة إلى بابك، تمر شحنتك بخمس مراحل موثّقة.
+          أدخل رقم الطلب أو رقم الشحن لترى أين هو الآن، وكم بقي من الطريق إليك.
+        </p>
+        <div class="page-hero-stats">
+          <div><i class="fas fa-truck"></i> السموات للخدمات اللوجستية</div>
+          <div><i class="fas fa-bolt"></i> أرامكو إكسبرس للشحن المستعجل</div>
+          <div><i class="fas fa-box"></i> تغليف فاخر مختوم بالشمع</div>
+          <div><i class="fas fa-headset"></i> دعم 920001234</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-sm">
+      <div class="container">
+        <div class="track-card panel-card reveal">
+          <div class="panel-head">
+            <h3><i class="fas fa-location-crosshairs"></i> ابحث عن شحنتك</h3>
+            <span class="badge badge-soft">لا يتطلب تسجيل الدخول</span>
+          </div>
+
+          <p class="mb-2">
+            اكتب رقم الطلب كما وصلك في رسالة التأكيد، بصيغة
+            <strong dir="ltr">ORD-2026-1043</strong>
+            أو رقم التتبع الذي تبدأ به شركة الشحن ويبلغ عشرة أرقام مثل
+            <strong dir="ltr">SA1234567890</strong>.
+          </p>
+
+          <form id="track-form" novalidate aria-label="نموذج تتبع الطلب">
+            <div class="form-group">
+              <label class="form-label" for="track-input">رقم الطلب أو رقم الشحن <span class="req">*</span></label>
+              <div class="input-icon">
+                <i class="fas fa-hashtag"></i>
+                <input class="form-control" type="text" id="track-input" name="track" dir="ltr"
+                       autocomplete="off" placeholder="مثال: ORD-2026-1043"
+                       data-validate="required" aria-required="true">
+              </div>
+              <p class="field-error"><i class="fas fa-circle-exclamation"></i> هذا الحقل مطلوب</p>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg btn-block">
+              <i class="fas fa-magnifying-glass-location"></i> تتبّع
+            </button>
+          </form>
+
+          <div class="chip-row mt-2" id="my-orders" aria-label="طلباتك المحفوظة"></div>
+
+          <div class="demo-hint mt-2">
+            <i class="fas fa-database"></i>
+            <div>
+              <strong>بيانات محفوظة محلياً في هذا المتصفح</strong>
+              <p>
+                متجر دار أَرِيج في هذه النسخة يعمل بلا خادم: الطلبات وأرقام التتبع تُحفظ في
+                ذاكرة متصفحك، لذلك يظهر الطلب هنا فقط إذا كان قد أُكمل من نفس الجهاز والمتصفح.
+                للتحقق من طلب أُكمل على جهاز آخر، تواصل مع خدمة العملاء على
+                <a href="tel:920001234" dir="ltr">920001234</a>.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="track-result hidden" id="track-result" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section-sm bg-cream">
+      <div class="container">
+        <div class="section-header text-center reveal">
+          <span class="section-tag">الشحن داخل المملكة</span>
+          <h2 class="section-title">ماذا يحدث بعد <span>إتمام الطلب؟</span></h2>
+          <p class="section-desc">
+            كل طلب يمرّ بمعمل الدار في الرياض قبل أن يستلمه مندوب الشحن، وهذه لمحة عن المواعيد
+            والجهة المسؤولة عن كل مرحلة.
+          </p>
+          <div class="section-rule"><i></i></div>
+        </div>
+
+        <div class="values-grid reveal">
+          <div class="value-card">
+            <i class="fas fa-clock"></i>
+            <h3>مواعيد التوصيل</h3>
+            <p>الشحن القياسي من يومين إلى أربعة أيام عمل، والمستعجل خلال أربعٍ وعشرين ساعة في الرياض وجدة والدمام.</p>
+          </div>
+          <div class="value-card">
+            <i class="fas fa-boxes-stacked"></i>
+            <h3>تجهيز وآلية</h3>
+            <p>يُختبر الختم الرصاصي للعبوة، ثم تُوضع في علبة الدار مع بطاقة الروائح قبل التسليم لشركة الشحن.</p>
+          </div>
+          <div class="value-card">
+            <i class="fas fa-sms"></i>
+            <h3>تحديثات الطلب</h3>
+            <p>عند خروج السائق تصلك رسالة على جوال المسجّل، ويمكنك دائماً إعادة فتح هذه الصفحة برقم الطلب.</p>
+          </div>
+          <a href="contact.html" class="value-card">
+            <i class="fas fa-headset"></i>
+            <h3>تأخّرت الشحنة؟</h3>
+            <p>فريق العناية بالعملاء جاهز السبت إلى الخميس من 9 صباحاً حتى 10 مساءً على 920001234.</p>
+          </a>
+        </div>
+
+        <div class="flex-center wrap gap-12 mt-4">
+          <a href="shop.html" class="btn btn-outline-ink"><i class="fas fa-store"></i> تسوّق مرة أخرى</a>
+          <a href="account.html#orders" class="btn btn-primary"><i class="fas fa-boxes-stacked"></i> طلباتي وفواتيري</a>
+          <a href="faq.html#shipping" class="btn btn-dark"><i class="fas fa-circle-question"></i> أسئلة الشحن</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-slot"></div>
+
+  <script src="products.js"></script>
+  <script src="main.js"></script>
+  <script src="account.js"></script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>سلة التسوق | دار أَرِيج للعطور</title>
+  <meta name="description" content="راجع عطورك المختارة في سلة دار أَرِيج، عدّل الكميات، طبّق كود الخصم، وشاهد المجموع والشحن والضريبة والإجمالي شاملاً ضريبة القيمة المضافة قبل إتمام الدفع.">
+  <meta property="og:title" content="سلة التسوق | دار أَرِيج للعطور">
+  <meta property="og:description" content="سلة تسوق دار أَرِيج: تعديل الكميات، أكواد الخصم، شحن مجاني فوق 500 ر.س، وإجمالي شامل ضريبة القيمة المضافة.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="images/gift_set.jpg">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="responsive.css">
+</head>
+<body data-page="cart">
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="مسار التنقل">
+          <a href="index.html"><i class="fas fa-house"></i> الرئيسية</a>
+          <i class="fas fa-angle-left"></i>
+          <a href="shop.html"><i class="fas fa-store"></i> المتجر</a>
+          <i class="fas fa-angle-left"></i>
+          <span class="current">سلة التسوق</span>
+        </nav>
+        <h1 class="page-hero-title">سلة <span>التسوق</span></h1>
+        <p class="page-hero-desc" id="cart-hero-desc">جارٍ حساب محتويات سلتك…</p>
+        <div class="page-hero-stats">
+          <div><i class="fas fa-truck-fast"></i> شحن مجاني للطلبات فوق 500 ر.س</div>
+          <div><i class="fas fa-rotate-left"></i> إرجاع واستبدال خلال 14 يوماً</div>
+          <div><i class="fas fa-shield-halved"></i> دفع مشفّر ومعتمد من ساما</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-sm">
+      <div class="container">
+        <div class="cart-layout">
+          <div class="cart-panel">
+            <div class="panel-head">
+              <h3><i class="fas fa-shopping-bag"></i> عناصر السلة <span id="cart-panel-count" class="badge badge-soft">0</span></h3>
+              <button type="button" class="link-danger hidden" id="cart-clear-all" aria-label="تفريغ السلة بالكامل">
+                <i class="fas fa-trash-can"></i> تفريغ السلة
+              </button>
+            </div>
+
+            <div class="coupon-applied hidden" id="cart-clear-confirm">
+              <span><i class="fas fa-triangle-exclamation"></i> هل تريد تفريغ السلة بالكامل؟ لن تتمكن من التراجع.</span>
+              <span class="flex gap-8">
+                <button type="button" id="cart-clear-yes"><i class="fas fa-trash-can"></i> نعم، فرّغ</button>
+                <button type="button" id="cart-clear-no"><i class="fas fa-xmark"></i> تراجع</button>
+              </span>
+            </div>
+
+            <div id="cart-items" role="list" aria-label="عناصر السلة"></div>
+
+            <div id="cart-empty" class="hidden"></div>
+
+            <div class="flex-between wrap gap-12 mt-3">
+              <a href="shop.html" class="btn btn-outline-ink btn-sm">
+                <i class="fas fa-arrow-left"></i> مواصلة التسوق
+              </a>
+              <span class="fs-sm text-muted">
+                <i class="fas fa-clock"></i> التوصيل خلال 2 - 4 أيام عمل لجميع مناطق المملكة
+              </span>
+            </div>
+          </div>
+
+          <aside class="summary-card" id="cart-summary">
+            <h3 class="summary-title">ملخص الطلب</h3>
+            <p class="summary-sub" id="sum-sub">لا توجد عناصر بعد.</p>
+
+            <div class="free-shipping-progress">
+              <p id="fs-note"><strong>0 ر.س</strong> تفصلك عن الشحن المجاني.</p>
+              <div class="bar"><span id="fs-bar"></span></div>
+            </div>
+
+            <div class="totals-row">
+              <span><i class="fas fa-basket-shopping"></i> المجموع الفرعي</span>
+              <span id="t-subtotal">0 ر.س</span>
+            </div>
+            <div class="totals-row hidden" id="t-discount-row">
+              <span><i class="fas fa-tag"></i> الخصم <em id="t-coupon-code"></em></span>
+              <span id="t-discount">0 ر.س</span>
+            </div>
+            <div class="totals-row" id="t-shipping-row">
+              <span><i class="fas fa-truck"></i> الشحن القياسي</span>
+              <span id="t-shipping">0 ر.س</span>
+            </div>
+            <div class="totals-row">
+              <span><i class="fas fa-receipt"></i> ضريبة القيمة المضافة (15%)</span>
+              <span id="t-vat">0 ر.س</span>
+            </div>
+            <div class="totals-row total">
+              <span>الإجمالي</span>
+              <span id="t-total">0 ر.س</span>
+            </div>
+
+            <form class="coupon-form" id="coupon-form" novalidate>
+              <input class="form-control" id="coupon-input" type="text" autocomplete="off" maxlength="20"
+                     placeholder="كود الخصم، مثال: ARIG10" aria-label="كود الخصم">
+              <button type="submit" class="btn btn-dark"><i class="fas fa-tag"></i> تطبيق</button>
+            </form>
+
+            <div class="coupon-applied hidden" id="coupon-applied">
+              <span><i class="fas fa-circle-check"></i> <span id="coupon-label"></span></span>
+              <button type="button" id="coupon-remove" aria-label="إزالة كود الخصم"><i class="fas fa-xmark"></i> إزالة</button>
+            </div>
+
+            <div id="checkout-gate">
+              <button type="button" class="btn btn-primary btn-block btn-lg" id="go-checkout">
+                <i class="fas fa-lock"></i> متابعة الدفع
+              </button>
+            </div>
+
+            <p class="secure-note"><i class="fas fa-shield-halved"></i> معاملتك محمية بالتشفير، ولا نحتفظ ببيانات بطاقتك.</p>
+            <div class="pay-marks" aria-label="طرق الدفع المتاحة">
+              <i class="fas fa-building-columns" title="مدى"></i>
+              <i class="fab fa-cc-visa" title="فيزا"></i>
+              <i class="fab fa-cc-mastercard" title="ماستركارد"></i>
+              <i class="fab fa-cc-apple-pay" title="Apple Pay"></i>
+              <i class="fas fa-calendar-check" title="تابي"></i>
+            </div>
+            <p class="fs-sm text-muted mt-2">
+              <i class="fas fa-circle-info"></i> الأسعار المعروضة شاملة ضريبة القيمة المضافة، والضريبة موضّحة مستخرجة في الملخص.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-sm bg-cream related-section hidden" id="cart-suggest-wrap">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag"><i class="fas fa-star"></i> الأكثر مبيعاً</span>
+          <h2 class="section-title">أضف لمسة أخيرة إلى سلتك</h2>
+          <p class="section-desc">عطور طلبها عملاؤنا مع ما في سلتك، ووصلت إليهم في علبة الدار الفاخرة.</p>
+        </div>
+        <div class="products-grid cols-4" id="cart-suggest"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-slot"></div>
+
+  <script src="products.js"></script>
+  <script src="main.js"></script>
+  <script src="cart.js"></script>
+</body>
+</html>

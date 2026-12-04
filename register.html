@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>إنشاء حساب جديد | دار أَرِيج للعطور</title>
+  <meta name="description" content="أنشئ حسابك في دار أَرِيج للعطور خلال دقيقة: بيانات سعودية، كلمة مرور قوية، ومزايا عضوية تشمل التتبع والمفضلة والفواتير وأولوية الإصدارات المحدودة.">
+  <meta property="og:title" content="إنشاء حساب جديد — دار أَرِيج للعطور">
+  <meta property="og:description" content="عضوية دار أَرِيج: تحفظ ذوقك وتتبّع طلباتك وتمنحك أولوية على الإصدارات المحدودة.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="images/hero_perfume.jpg">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="responsive.css">
+</head>
+<body data-page="register">
+  <div id="site-header"></div>
+
+  <main>
+    <div class="auth-wrap">
+      <aside class="auth-visual">
+        <img src="images/taif_rose.jpg" alt="ورد طائفي طازج يُقطَّر في معصرة دار أَرِيج">
+        <div class="auth-visual-body">
+          <h2>عضوية <span>تُشبه الذوق</span> الذي تبحث عنه</h2>
+          <p>
+            حسابك في دار أَرِيج هو دفتر ذوقك: كل عطر أعجبك، وكل طلب مرّ من سلتك، وكل فاتورة
+            تحتاجها لاحقاً. ننشئ لك ملفاً محفوظاً داخل متصفحك، ونحتفظ لك بأولوية الشراء عند
+            إطلاق الدفعات المحدودة من دهن الورد الطائفي وعود الكمبودي.
+          </p>
+          <ul class="auth-perks">
+            <li><i class="fas fa-gift"></i> خصم ترحيبي <strong dir="ltr">WELCOME50</strong> على أول طلب</li>
+            <li><i class="fas fa-boxes-stacked"></i> سجل طلبات كامل بمراحل الشحن الخمس</li>
+            <li><i class="fas fa-location-dot"></i> عناوين توصيل محفوظة لتُنهي الشراء في ثوانٍ</li>
+            <li><i class="fas fa-heart"></i> قائمة مفضلة ترافقك في كل صفحات المتجر</li>
+            <li><i class="fas fa-headset"></i> دعم سعودي على <span dir="ltr">920001234</span> السبت إلى الخميس</li>
+          </ul>
+        </div>
+      </aside>
+
+      <section class="auth-form-side">
+        <div class="auth-card">
+          <div class="auth-card-head">
+            <h1 class="auth-title">أنشئ حسابك</h1>
+            <p class="auth-sub">دقيقة واحدة تفصلك عن عضوية الدار ومزاياها.</p>
+          </div>
+
+          <div class="demo-hint">
+            <i class="fas fa-circle-info"></i>
+            <div>
+              <strong>نسخة تجريبية بلا خادم</strong>
+              <p>
+                يُحفظ الحساب في ذاكرة متصفحك فقط، ويمكنك تجربته فوراً بالحساب الجاهز
+                <span dir="ltr">demo@areej.sa</span> من <a href="login.html">صفحة الدخول</a>.
+              </p>
+            </div>
+          </div>
+
+          <form id="register-form" novalidate aria-label="نموذج إنشاء حساب جديد">
+            <div class="form-group">
+              <label class="form-label" for="full-name">الاسم الكامل <span class="req">*</span></label>
+              <div class="input-icon">
+                <i class="fas fa-user"></i>
+                <input class="form-control" type="text" id="full-name" name="fullName"
+                       autocomplete="name" placeholder="مثال: نورة بنت عبدالله العتيبي"
+                       data-validate="required name" aria-required="true">
+              </div>
+              <p class="field-error"><i class="fas fa-circle-exclamation"></i> هذا الحقل مطلوب</p>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="reg-email">البريد الإلكتروني <span class="req">*</span></label>
+              <div class="input-icon">
+                <i class="fas fa-envelope"></i>
+                <input class="form-control" type="email" id="reg-email" name="email"
+                       autocomplete="email" placeholder="name@example.com" dir="ltr"
+                       data-validate="required email" aria-required="true">
+              </div>
+              <p class="field-hint">نستخدمه للفواتير الإلكترونية وتنبيهات الشحن فقط.</p>
+              <p class="field-error"><i class="fas fa-circle-exclamation"></i> هذا الحقل مطلوب</p>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="reg-phone">رقم الجوال السعودي <span class="req">*</span></label>
+              <div class="input-icon">
+                <i class="fas fa-mobile-screen"></i>
+                <input class="form-control" type="tel" id="reg-phone" name="phone"
+                       autocomplete="tel-national" placeholder="05XXXXXXXX" inputmode="numeric"
+                       maxlength="10" dir="ltr" data-validate="required phone" aria-required="true">
+              </div>
+              <p class="field-hint">يتصل بك مندوب التوصيل عند خروج الطلب من الدار.</p>
+              <p class="field-error"><i class="fas fa-circle-exclamation"></i> هذا الحقل مطلوب</p>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="reg-password">كلمة المرور <span class="req">*</span></label>
+              <div class="input-icon">
+                <i class="fas fa-lock"></i>
+                <input class="form-control" type="password" id="reg-password" name="password"
+                       autocomplete="new-password" placeholder="8 أحرف على الأقل مع رقم" dir="ltr"
+                       data-validate="required password" aria-required="true"
+                       aria-describedby="pass-strength-label">
+                <button type="button" class="toggle-pass" data-target="#reg-password"
+                        aria-label="إظهار كلمة المرور" aria-pressed="false" title="إظهار كلمة المرور">
+                  <i class="fas fa-eye"></i>
+                </button>
+              </div>
+              <div class="pass-strength" id="pass-strength" role="img" aria-label="مقياس قوة كلمة المرور">
+                <span></span><span></span><span></span><span></span>
+              </div>
+              <p class="pass-strength-label" id="pass-strength-label">أدخل كلمة مرور لا تقل عن 8 أحرف</p>
+              <p class="field-error"><i class="fas fa-circle-exclamation"></i> هذا الحقل مطلوب</p>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="reg-confirm">تأكيد كلمة المرور <span class="req">*</span></label>
+              <div class="input-icon">
+                <i class="fas fa-shield-halved"></i>
+                <input class="form-control" type="password" id="reg-confirm" name="confirmPassword"
+                       autocomplete="new-password" placeholder="أعد كتابة كلمة المرور" dir="ltr"
+                       data-validate="required match:password" aria-required="true">
+                <button type="button" class="toggle-pass" data-target="#reg-confirm"
+                        aria-label="إظهار كلمة التأكيد" aria-pressed="false" title="إظهار كلمة التأكيد">
+                  <i class="fas fa-eye"></i>
+                </button>
+              </div>
+              <p class="field-hint">أعد كتابة كلمة المرور نفسها؛ تُقارَن الحقلان عند الترك وعند الإرسال.</p>
+              <p class="field-error"><i class="fas fa-circle-exclamation"></i> هذا الحقل مطلوب</p>
+            </div>
+
+            <div class="form-group">
+              <label class="check-row">
+                <input type="checkbox" id="terms" name="terms" data-validate="required"
+                       data-msg-required="لازم الموافقة على الشروط وسياسة الخصوصية لإتمام العضوية"
+                       aria-required="true">
+                <span>
+                  أوافق على <a href="faq.html">الشروط وسياسة الخصوصية</a>، وأعلم أن هذا متجر
+                  تجريبي يحفظ بياناته في هذا المتصفح.
+                </span>
+              </label>
+              <p class="field-error"><i class="fas fa-circle-exclamation"></i> هذا الحقل مطلوب</p>
+            </div>
+
+            <p class="field-error" id="register-error" role="alert"></p>
+
+            <button type="submit" class="btn btn-primary btn-lg btn-block">
+              <i class="fas fa-user-plus"></i> إنشاء حسابي
+            </button>
+
+            <div class="terms-note mt-2">
+              <i class="fas fa-feather-pointed"></i>
+              <p>
+                بعد إنشاء الحساب تنتقل سلتك ومفضلتك وطلباتك السابقة من وضع «الضيف» إلى حسابك
+                تلقائياً، حتى لا تخسر أي اختيار قمت به قبل التسجيل.
+              </p>
+            </div>
+          </form>
+
+          <p class="auth-alt">
+            لديك حساب؟ <a href="login.html">سجّل الدخول</a>
+          </p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="site-footer-slot"></div>
+
+  <script src="products.js"></script>
+  <script src="main.js"></script>
+  <script src="auth.js"></script>
+</body>
+</html>
